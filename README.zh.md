@@ -12,7 +12,7 @@
 
 <sub>友链 · <a href="https://github.com/J3n5en/EnsoCode"><img src="docs/ensocode.png" alt="" width="18" height="18" valign="middle" /> EnsoCode</a></sub>
 
-[平台](#支持的平台) · [演示](#演示) · [功能](#功能) · [工作原理](#工作原理) · [安装](#安装) · [Magpie MCP Hub](#magpie-mcp-hub) · [EnsoCode](#ensocode) · [Paseo](#paseo) · [PI-Desktop](#pi-desktop) · [使用](#使用) · [常见问题](#常见问题)
+[平台](#支持的平台) · [演示](#演示) · [功能](#功能) · [工作原理](#工作原理) · [安装](#安装) · [Magpie MCP Hub](#magpie-mcp-hub) · [EnsoCode](#ensocode) · [Paseo](#paseo) · [PI-Desktop](#pi-desktop) · [Kettu](#kettu) · [使用](#使用) · [常见问题](#常见问题)
 
 </div>
 
@@ -28,9 +28,10 @@
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)**（web 与 Desktop）：DSH 0.1.1-rc.2 ~ 0.3.0-rc.1。从 npm 安装 `dsh-bce`，见[安装](#安装)。
 - **[EnsoCode](https://github.com/J3n5en/EnsoCode)**：Enso 0.2.13 及以上。从 EnsoCode 插件市场或本仓库的 `enso` 目录安装 `dsh.bce`，见 [EnsoCode](#ensocode)。
 - **[Paseo](https://paseo.sh)**：Paseo 0.17.4 及以上。在 Paseo 插件市场搜索「BCE」安装，见 [Paseo](#paseo)。
-- **[PI-Desktop](https://github.com/vastsa/PI-Desktop)**：PI-Desktop 0.25.0-beta.2 及以上。本地导入 [`pi-desktop/`](pi-desktop/) 目录或 `.piplug` 包安装，见 [PI-Desktop](#pi-desktop)。
+- **[PI-Desktop](https://github.com/vastsa/PI-Desktop)**：PI-Desktop 0.25.0-beta.2 及以上。可从 [PI-Desktop 官方插件市场](https://plugins.aiuo.net/plugins/dsh.bce) 安装 `dsh.bce` 或本地导入 [`pi-desktop/`](pi-desktop/)，见 [PI-Desktop](#pi-desktop)。
+- **[Kettu](https://github.com/KettuAI/Kettu)**：Kettu 0.1.109 及以上（[`kettu/`](kettu/)，QuickJS 沙箱插件）。默认自动识别 Kettu MCP 库与 Magpie（`~/.config/magpie/library.json`）中的 BCE，见 [Kettu](#kettu)。
 
-四个平台调用同一个 bce-tool MCP（`search_context` + `enhance_prompt`）。
+五个平台调用同一个 bce-tool MCP（`search_context` + `enhance_prompt`）。
 
 ## 演示
 
@@ -178,6 +179,7 @@ dsh plugin --profile web add "$(pwd)"
 - **Paseo**：开启 Magpie MCP Hub 后，`~/.claude.json` 与 `~/.codex/config.toml` 中的 `bce` stdio 条目会被替换为网关 HTTP 条目。Paseo 版会自动回退读取 `~/.config/magpie/library.json`（或 `$XDG_CONFIG_HOME/magpie/library.json`）中的原始 stdio `bce` 条目，并自动追加 `--no-webbrowser-enhance-prompt`。
 - **EnsoCode**：支持独立 MCP 配置与 MCP Hub 全量展开前缀模式（`bce__search_context` / `bce__enhance_prompt`）。在 Magpie 等网关中，下游服务名**必须命名为 `bce`**（插件按 Enso 宿主白名单仅匹配 `bce__*` 前缀，不匹配其他前缀），并确保启动参数含 `--no-webbrowser-enhance-prompt`。按需加载代理模式（`find_tools` / `call_tool`）因 Enso 宿主工具权限目前仅校验工具名而不限定代理目标作用域，0.1.7 暂不启用。
 - **PI-Desktop**：同时支持 PI-Desktop 自身配置的独立 MCP（`.agents/servers/*.json`）、Magpie MCP Hub HTTP 网关（全量前缀与 `find_tools` + `call_tool` 按需加载双模式），以及 `~/.config/magpie/library.json`（和 Claude Code / Codex）的 stdio 回退读取。若经 HTTP 网关调用，请确保网关内 `bce` 参数包含 `--no-webbrowser-enhance-prompt`。
+- **Kettu**：默认「自动识别」模式并行扫描 Kettu MCP 库（`list_mcp_servers` / `read_mcp_server`）与 Magpie（`~/.config/magpie/library.json`），可直接零配置拉起 Magpie 中的 stdio `bce` 条目并自动追加 `--no-webbrowser-enhance-prompt`；若连接 Magpie HTTP 网关（同时支持全量前缀与 `find_tools` + `call_tool` 按需代理），受 Kettu `network.custom` 限制需在插件设置切为「手动 HTTP」并粘贴面板中自动识别出的地址。
 
 ## EnsoCode
 
@@ -297,6 +299,20 @@ stdio 方式会自动追加 `--no-webbrowser-enhance-prompt`；若经 Magpie MCP
 在 PI-Desktop 中打开 **扩展 → 插件 → 导入**，选择本地 `pi-desktop/` 目录或无压缩的 `.piplug` 安装包，启用并授予 `composer.transform` 权限即可。
 
 在命令面板执行 **BCE: Check detected MCP server** 可查看当前命中的配置源及脱敏后的启动命令或网关地址。点击输入框发送按钮旁的 **用 BCE 增强提示词** 按钮即可一键自动索引并替换草稿，点击撤销按钮可恢复原文。
+
+## Kettu
+
+运行在 QuickJS 沙箱中的 [Kettu](https://github.com/KettuAI/Kettu) 插件位于 [`kettu/`](kettu/) 目录（插件 id 为 `dsh-bce`，需 Kettu **0.1.109** 及以上），通过 Kettu 原生 `slots` 与 `views` 接入：
+
+- **输入框增强按钮（`composer.action`）**：桌面端与 Web 端均在输入框渲染统一星芒 B 单色 SVG 图标，点击后先 `search_context` 再 `enhance_prompt`，原地替换草稿并自带 `⌘Z / Ctrl+Z` 撤销与防草稿覆盖保护。
+- **还原入口与实时进度条**：在输入框 `+` 菜单提供 **还原增强前原稿**（`menu.item`），并在输入框下方状态栏（`statusbar.item`）实时展示连接 → 索引代码库 → 生成增强稿分阶段进度条，完成后自动收起。
+- **自动识别（优先 Stdio）+ 手动兜底**：自动扫描 Kettu MCP 库与 Magpie（`~/.config/magpie/library.json`），本地 stdio `bce` / Magpie 零配置即用；若命中 Kettu 沙箱遮蔽密钥的 Stdio 或本机 HTTP 地址，插件设置页与侧边面板会自动回显可一键复制的命令/地址并引导切为手动模式。
+- **插件页状态卡片与侧边面板**：插件设置页实时显示自动识别标志（`已识别到` / `需补填` / `未识别到`），侧边面板提供连接测试、页面快速增强与最近 20 条增强历史。
+
+### 安装方式
+
+- **Kettu Marketplace**：审核上架后可在市场直接搜索 **BCE** 安装，或在 **Marketplace → 已安装 → 插件 → 添加插件** 中选择 GitHub 目录 `https://github.com/linqiu919/dsh-bce/tree/main/kettu`。
+- **本地目录**：在 Kettu 中打开 **Marketplace → 已安装 → 插件 → 添加插件**，选择本地 `kettu/` 目录并同意权限即可。
 
 ## 使用
 
