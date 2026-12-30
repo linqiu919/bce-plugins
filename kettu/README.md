@@ -19,6 +19,6 @@ Permissions and privacy
 - All secrets, tokens, and authorization headers are masked in logs, errors, and UI views.
 
 Open-source repositories
-- Plugin source: https://github.com/linqiu919/dsh-bce/tree/main/kettu
+- Plugin source: https://github.com/linqiu919/bce-plugins/tree/main/kettu
 - Better Context Engine: https://github.com/linqiu919/better-context-engine
 - BCE MCP server (bce-tool): https://github.com/linqiu919/bce-tool-rs

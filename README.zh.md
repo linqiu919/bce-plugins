@@ -31,7 +31,7 @@
 | **[EnsoCode](https://github.com/J3n5en/EnsoCode)** | [`enso/`](enso/) | `dsh.bce` | `0.1.7` | `>=0.2.13` | EnsoCode 插件市场 / GitHub [`enso/`](enso/) |
 | **[Paseo](https://paseo.sh)** | [`paseo/`](paseo/) | `dsh-bce` | `0.1.1` | `>=0.17.4` | [Paseo 插件市场](https://paseo.sh/plugins)（`paseo plugin add linqiu919/dsh-bce`） |
 | **[PI-Desktop](https://github.com/vastsa/PI-Desktop)** | [`pi-desktop/`](pi-desktop/) | `dsh.bce` | `0.1.0` | `>=0.25.0-beta.2` | [PI-Desktop 官方市场](https://plugins.aiuo.net/plugins/dsh.bce) / 本地 [`pi-desktop/`](pi-desktop/) |
-| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | `0.1.0` | `>=0.1.109` | Kettu 市场 / GitHub [`kettu/`](kettu/) |
+| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | `0.1.0` | `>=0.1.109` | [Kettu 市场](https://kettu.sh/marketplace/@linqiu/dsh-bce) / GitHub [`kettu/`](kettu/) |
 
 五个平台调用同一个 `bce-tool` MCP（`search_context` + `enhance_prompt`）。每个平台目录均保持独立自包含，便于支持 GitHub 目录安装的客户端直接零构建安装。
 
@@ -166,8 +166,8 @@ dsh plugin --profile desktop add dsh-bce
 ### 从源码构建（可选）
 
 ```sh
-git clone https://github.com/linqiu919/dsh-bce.git
-cd dsh-bce
+git clone https://github.com/linqiu919/bce-plugins.git
+cd bce-plugins
 pnpm install && pnpm build
 dsh plugin --profile web add "$(pwd)/dsh"
 ```
@@ -192,13 +192,13 @@ dsh plugin --profile web add "$(pwd)/dsh"
 设置 → 插件 → Enso plugins，粘贴：
 
 ```text
-https://github.com/linqiu919/dsh-bce/tree/main/enso
+https://github.com/linqiu919/bce-plugins/tree/main/enso
 ```
 
 或使用命令行：
 
 ```sh
-enso-server plugin install https://github.com/linqiu919/dsh-bce/tree/main/enso
+enso-server plugin install https://github.com/linqiu919/bce-plugins/tree/main/enso
 enso-server plugin enable dsh.bce
 ```
 
@@ -226,9 +226,9 @@ paseo plugin add linqiu919/dsh-bce
 如需直接跟随 `main` 分支或从本地安装：
 
 ```bash
-paseo plugin add github:linqiu919/dsh-bce:paseo
+paseo plugin add github:linqiu919/bce-plugins:paseo
 # 或本地路径
-paseo plugin install /absolute/path/to/dsh-bce/paseo
+paseo plugin install /absolute/path/to/bce-plugins/paseo
 paseo plugin reload dsh-bce
 ```
 
@@ -259,7 +259,7 @@ paseo plugin reload dsh-bce
 
 ### 安装方式
 
-- **Kettu Marketplace**：审核上架后在市场直接搜索 **BCE** 安装，或在 **Marketplace → 已安装 → 插件 → 添加插件** 中使用 GitHub 目录 `https://github.com/linqiu919/dsh-bce/tree/main/kettu`。
+- **Kettu Marketplace**：直接前往 [Kettu 市场页面](https://kettu.sh/marketplace/@linqiu/dsh-bce) 安装（或在 Kettu 市场搜索 **BCE**），也可以在 **Marketplace → 已安装 → 插件 → 添加插件** 中使用 GitHub 目录 `https://github.com/linqiu919/bce-plugins/tree/main/kettu`。
 - **本地目录**：在 Kettu 中打开 **Marketplace → 已安装 → 插件 → 添加插件**，选择本地 `kettu/` 目录并同意权限即可。
 
 ## 仓库结构

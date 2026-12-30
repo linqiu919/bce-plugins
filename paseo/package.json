@@ -5,10 +5,10 @@
   "description": "Paseo plugin that enhances composer prompts with the BCE MCP (search_context + enhance_prompt).",
   "license": "MIT",
   "author": "linqiu",
-  "homepage": "https://github.com/linqiu919/dsh-bce#readme",
+  "homepage": "https://github.com/linqiu919/bce-plugins#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/linqiu919/dsh-bce.git",
+    "url": "git+https://github.com/linqiu919/bce-plugins.git",
     "directory": "paseo"
   },
   "files": [

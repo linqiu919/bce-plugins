@@ -31,7 +31,7 @@ This repository (originally `dsh-bce`) collects native composer prompt-enhanceme
 | **[EnsoCode](https://github.com/J3n5en/EnsoCode)** | [`enso/`](enso/) | `dsh.bce` | `0.1.7` | `>=0.2.13` | EnsoCode Plugin Market / GitHub [`enso/`](enso/) |
 | **[Paseo](https://paseo.sh)** | [`paseo/`](paseo/) | `dsh-bce` | `0.1.1` | `>=0.17.4` | [Paseo Registry](https://paseo.sh/plugins) (`paseo plugin add linqiu919/dsh-bce`) |
 | **[PI-Desktop](https://github.com/vastsa/PI-Desktop)** | [`pi-desktop/`](pi-desktop/) | `dsh.bce` | `0.1.0` | `>=0.25.0-beta.2` | [PI-Desktop Market](https://plugins.aiuo.net/plugins/dsh.bce) / local [`pi-desktop/`](pi-desktop/) |
-| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | `0.1.0` | `>=0.1.109` | Kettu Marketplace / GitHub [`kettu/`](kettu/) |
+| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | `0.1.0` | `>=0.1.109` | [Kettu Marketplace](https://kettu.sh/marketplace/@linqiu/dsh-bce) / GitHub [`kettu/`](kettu/) |
 
 All five call the same `bce-tool` MCP (`search_context` + `enhance_prompt`). Each directory is self-contained so GitHub-based clients can install directly from their subdirectory without a root build step.
 
@@ -166,8 +166,8 @@ To update later, run the same command with `dsh-bce@latest`. Quit DeepSeek Harne
 ### Build from source (optional)
 
 ```sh
-git clone https://github.com/linqiu919/dsh-bce.git
-cd dsh-bce
+git clone https://github.com/linqiu919/bce-plugins.git
+cd bce-plugins
 pnpm install && pnpm build
 dsh plugin --profile web add "$(pwd)/dsh"
 ```
@@ -192,13 +192,13 @@ Add `--allow-non-git` when the folder is not a Git repository. If more than one 
 Settings → Plugins → Enso plugins → paste:
 
 ```text
-https://github.com/linqiu919/dsh-bce/tree/main/enso
+https://github.com/linqiu919/bce-plugins/tree/main/enso
 ```
 
 Or from a shell:
 
 ```sh
-enso-server plugin install https://github.com/linqiu919/dsh-bce/tree/main/enso
+enso-server plugin install https://github.com/linqiu919/bce-plugins/tree/main/enso
 enso-server plugin enable dsh.bce
 ```
 
@@ -226,9 +226,9 @@ paseo plugin add linqiu919/dsh-bce
 To track `main` directly or install from a local clone:
 
 ```bash
-paseo plugin add github:linqiu919/dsh-bce:paseo
+paseo plugin add github:linqiu919/bce-plugins:paseo
 # or local clone
-paseo plugin install /absolute/path/to/dsh-bce/paseo
+paseo plugin install /absolute/path/to/bce-plugins/paseo
 paseo plugin reload dsh-bce
 ```
 
@@ -259,7 +259,7 @@ The QuickJS-sandboxed [Kettu](https://github.com/KettuAI/Kettu) plugin lives in 
 
 ### Install
 
-- **Kettu Marketplace**: Search **BCE** in Kettu Marketplace once approved, or add from GitHub via **Marketplace → Installed → Plugins → Add plugin** using `https://github.com/linqiu919/dsh-bce/tree/main/kettu`.
+- **Kettu Marketplace**: Install directly from [Kettu Marketplace](https://kettu.sh/marketplace/@linqiu/dsh-bce) (search **BCE** in Kettu), or add from GitHub via **Marketplace → Installed → Plugins → Add plugin** using `https://github.com/linqiu919/bce-plugins/tree/main/kettu`.
 - **Local folder**: Open **Marketplace → Installed → Plugins → Add plugin** and select the local `kettu/` directory.
 
 ## Repository layout

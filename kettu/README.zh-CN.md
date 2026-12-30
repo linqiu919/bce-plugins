@@ -19,6 +19,6 @@
 - 所有密钥、Token 与鉴权请求头在日志、报错与界面展示中均会脱敏隐藏。
 
 开源仓库
-- 插件源码：https://github.com/linqiu919/dsh-bce/tree/main/kettu
+- 插件源码：https://github.com/linqiu919/bce-plugins/tree/main/kettu
 - Better Context Engine 引擎：https://github.com/linqiu919/better-context-engine
 - BCE MCP 服务端（bce-tool）：https://github.com/linqiu919/bce-tool-rs

@@ -7,8 +7,8 @@
     "name": "linqiu",
     "url": "https://github.com/linqiu919"
   },
-  "homepage": "https://github.com/linqiu919/dsh-bce/tree/main/kettu",
-  "repository": "https://github.com/linqiu919/dsh-bce",
+  "homepage": "https://github.com/linqiu919/bce-plugins/tree/main/kettu",
+  "repository": "https://github.com/linqiu919/bce-plugins",
   "license": "MIT",
   "keywords": ["bce", "prompt", "enhance", "composer", "mcp"],
   "extensions": {

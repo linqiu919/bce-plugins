@@ -18,8 +18,8 @@
   },
   "author": "linqiu",
   "license": "MIT",
-  "homepage": "https://github.com/linqiu919/dsh-bce",
-  "repository": "https://github.com/linqiu919/dsh-bce",
+  "homepage": "https://github.com/linqiu919/bce-plugins",
+  "repository": "https://github.com/linqiu919/bce-plugins",
   "icon": "icon.png",
   "main": "main.js",
   "permissions": [

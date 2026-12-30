@@ -5,13 +5,13 @@
   "description": "Better Context Engine (BCE) prompt-enhancement plugins across DeepSeek Harness, EnsoCode, Paseo, PI-Desktop, and Kettu.",
   "license": "MIT",
   "author": "linqiu",
-  "homepage": "https://github.com/linqiu919/dsh-bce#readme",
+  "homepage": "https://github.com/linqiu919/bce-plugins#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/linqiu919/dsh-bce.git"
+    "url": "git+https://github.com/linqiu919/bce-plugins.git"
   },
   "bugs": {
-    "url": "https://github.com/linqiu919/dsh-bce/issues"
+    "url": "https://github.com/linqiu919/bce-plugins/issues"
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0"
