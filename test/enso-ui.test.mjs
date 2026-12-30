@@ -13,9 +13,9 @@ import {
   pickLocale,
 } from '../enso/ui.js'
 
-const locales = readFileSync(new URL('../src/client/locales.ts', import.meta.url), 'utf8')
+const locales = readFileSync(new URL('../dsh/src/client/locales.ts', import.meta.url), 'utf8')
 const ui = readFileSync(new URL('../enso/ui.js', import.meta.url), 'utf8')
-const wand = readFileSync(new URL('../src/client/wand-button.tsx', import.meta.url), 'utf8')
+const wand = readFileSync(new URL('../dsh/src/client/wand-button.tsx', import.meta.url), 'utf8')
 
 function composer(snap, replace = async () => ({ rev: 'r2' })) {
   return {

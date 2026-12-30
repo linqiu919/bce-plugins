@@ -438,8 +438,8 @@ describe('copyText', () => {
 
 describe('manifest', () => {
   const manifest = JSON.parse(readFileSync(new URL('../enso/enso-plugin.json', import.meta.url), 'utf8'))
-  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-  const tsdown = readFileSync(new URL('../tsdown.config.ts', import.meta.url), 'utf8')
+  const pkg = JSON.parse(readFileSync(new URL('../dsh/package.json', import.meta.url), 'utf8'))
+  const tsdown = readFileSync(new URL('../dsh/tsdown.config.ts', import.meta.url), 'utf8')
 
   it('is a directly installable Enso 0.2.13 plugin with the minimum permissions', () => {
     assert.equal(manifest.schemaVersion, 1)

@@ -1,37 +1,39 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="DeepSeek Harness 与 Better Context Engine" width="240" />
+<img src="docs/banner.png" alt="Better Context Engine Plugins" width="240" />
 
-# dsh-bce
+# BCE Plugins
 
-**为 DeepSeek Harness Composer 提供基于工作区上下文的提示增强，复用你已配置的 Better Context Engine MCP。**
+**面向多生态 AI 编程客户端的代码上下文提示词增强插件合集，复用你已配置的 [Better Context Engine（BCE）](https://github.com/linqiu919/better-context-engine) MCP。**
 
-[![npm](https://img.shields.io/npm/v/dsh-bce?color=4D6BFE)](https://www.npmjs.com/package/dsh-bce) [![License](https://img.shields.io/badge/license-MIT-3DA639)](#许可) [![Node.js](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?logo=node.js&logoColor=white)](#环境要求) [![Platform](https://img.shields.io/badge/DeepSeek%20Harness-web%20%7C%20Desktop-1F2937)](https://github.com/deepseek-ai/deepseek-harness) [![DSH](https://img.shields.io/badge/DSH-0.1.1--rc.2%20~%200.2.2--rc.1-4D6BFE)](#环境要求)
+[![npm](https://img.shields.io/npm/v/dsh-bce?label=dsh-bce&color=4D6BFE)](https://www.npmjs.com/package/dsh-bce) [![License](https://img.shields.io/badge/license-MIT-3DA639)](#许可) [![Platforms](https://img.shields.io/badge/platforms-DSH%20%7C%20EnsoCode%20%7C%20Paseo%20%7C%20PI--Desktop%20%7C%20Kettu-1F2937)](#支持的平台) [![BCE](https://img.shields.io/badge/engine-Better%20Context%20Engine-4D6BFE)](https://github.com/linqiu919/better-context-engine)
 
 [English](README.md) · 简体中文
 
 <sub>友链 · <a href="https://github.com/J3n5en/EnsoCode"><img src="docs/ensocode.png" alt="" width="18" height="18" valign="middle" /> EnsoCode</a></sub>
 
-[平台](#支持的平台) · [演示](#演示) · [功能](#功能) · [工作原理](#工作原理) · [安装](#安装) · [Magpie MCP Hub](#magpie-mcp-hub) · [EnsoCode](#ensocode) · [Paseo](#paseo) · [PI-Desktop](#pi-desktop) · [Kettu](#kettu) · [使用](#使用) · [常见问题](#常见问题)
+[平台](#支持的平台) · [演示](#演示) · [工作原理](#工作原理) · [Magpie MCP Hub](#magpie-mcp-hub) · [DeepSeek Harness](#deepseek-harness) · [EnsoCode](#ensocode) · [Paseo](#paseo) · [PI-Desktop](#pi-desktop) · [Kettu](#kettu) · [仓库结构](#仓库结构) · [常见问题](#常见问题)
 
 </div>
 
 ---
 
-`dsh-bce` 在 Composer 附件按钮旁增加一个增强图标。点击后，插件通过当前 profile 已配置的 Better Context Engine（BCE）MCP 对工作区做增量索引，再把草稿重写为带有上下文的提示词。
+本仓库（原 `dsh-bce`）收录了面向 5 个 AI 编程客户端的原生提示词增强插件。每个插件都在输入框提供一键增强入口，通过你本机已配置的 [bce-tool](https://github.com/linqiu919/bce-tool-rs) MCP 先对当前工作区做增量索引（`search_context`），再结合代码上下文改写草稿（`enhance_prompt`），原地替换且绝不自动发送。
 
 > [!NOTE]
-> 插件不保存 BCE 服务地址或 Token。凭证只保存在当前 profile 的 MCP 配置中，仅由 Host 端的 bce-tool 使用，不会下发到前端界面（web 页面或 Desktop 窗口）。
+> 各插件均复用你已有的 MCP 配置，不额外上报或泄露 BCE Token；所有密钥与鉴权请求头在日志和界面提示中均会脱敏隐藏。
 
 ## 支持的平台
 
-- **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)**（web 与 Desktop）：DSH 0.1.1-rc.2 ~ 0.3.0-rc.1。从 npm 安装 `dsh-bce`，见[安装](#安装)。
-- **[EnsoCode](https://github.com/J3n5en/EnsoCode)**：Enso 0.2.13 及以上。从 EnsoCode 插件市场或本仓库的 `enso` 目录安装 `dsh.bce`，见 [EnsoCode](#ensocode)。
-- **[Paseo](https://paseo.sh)**：Paseo 0.17.4 及以上。在 Paseo 插件市场搜索「BCE」安装，见 [Paseo](#paseo)。
-- **[PI-Desktop](https://github.com/vastsa/PI-Desktop)**：PI-Desktop 0.25.0-beta.2 及以上。可从 [PI-Desktop 官方插件市场](https://plugins.aiuo.net/plugins/dsh.bce) 安装 `dsh.bce` 或本地导入 [`pi-desktop/`](pi-desktop/)，见 [PI-Desktop](#pi-desktop)。
-- **[Kettu](https://github.com/KettuAI/Kettu)**：Kettu 0.1.109 及以上（[`kettu/`](kettu/)，QuickJS 沙箱插件）。默认自动识别 Kettu MCP 库与 Magpie（`~/.config/magpie/library.json`）中的 BCE，见 [Kettu](#kettu)。
+| 平台 | 目录 | 插件 ID / 包名 | 最低版本 | 安装方式 |
+| :--- | :--- | :--- | :--- | :--- |
+| **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** | [`dsh/`](dsh/) | `dsh-bce`（npm） | DSH `0.1.1-rc.2` – `0.3.0-rc.1` | `dsh plugin --profile web add dsh-bce` |
+| **[EnsoCode](https://github.com/J3n5en/EnsoCode)** | [`enso/`](enso/) | `dsh.bce` | Enso `>=0.2.13` | EnsoCode 插件市场 / GitHub [`enso/`](enso/) |
+| **[Paseo](https://paseo.sh)** | [`paseo/`](paseo/) | `dsh-bce` | Paseo `>=0.17.4` | [Paseo 插件市场](https://paseo.sh/plugins)（`paseo plugin add linqiu919/dsh-bce`） |
+| **[PI-Desktop](https://github.com/vastsa/PI-Desktop)** | [`pi-desktop/`](pi-desktop/) | `dsh.bce` | PI-Desktop `>=0.25.0-beta.2` | [PI-Desktop 官方市场](https://plugins.aiuo.net/plugins/dsh.bce) / 本地 [`pi-desktop/`](pi-desktop/) |
+| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | Kettu `>=0.1.109` | Kettu 市场 / GitHub [`kettu/`](kettu/) |
 
-五个平台调用同一个 bce-tool MCP（`search_context` + `enhance_prompt`）。
+五个平台调用同一个 `bce-tool` MCP（`search_context` + `enhance_prompt`）。每个平台目录均保持独立自包含，便于支持 GitHub 目录安装的客户端直接零构建安装。
 
 ## 演示
 
@@ -51,53 +53,55 @@
   <sub>Kettu · 2 倍速播放 · <a href="docs/demo-kettu.mp4">下载 MP4</a></sub>
 </div>
 
-## 功能
-
-- **一键增强**：图标位于插槽 `conversation.input.left`（order `-40`），紧挨附件按钮。
-- **感知工作区**：先增量 `search_context`，再 `enhance_prompt`，增强结果基于你的代码。
-- **状态清晰**：草稿为空时禁用；进行中显示 **提示增强中**、边缘流动光环，并锁定重复点击。
-- **可还原**：增强成功后可点 **还原** 恢复原稿。
-- **零额外配置**：复用 profile 中的 bce-tool MCP，不提供插件内 BCE 配置页。
-- **单一产物**：web 与 Desktop 共用同一客户端构建。
-
-## 概览
-
-| 项目 | 说明 |
-| :--- | :--- |
-| 宿主 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（`web` / Desktop） |
-| 引擎 | [Better Context Engine](https://github.com/linqiu919/better-context-engine) |
-| MCP 服务 | [bce-tool](https://github.com/linqiu919/bce-tool-rs)（`search_context`、`enhance_prompt`） |
-| 客户端平台 | `dsh.client.platform: web`（web 与 Desktop 共用） |
-| 增强超时 | 90 秒（`ENHANCE_TIMEOUT_MS`） |
-| 索引超时 | MCP `toolCallTimeoutMs` |
-
 ## 工作原理
 
 ```mermaid
 sequenceDiagram
-  participant UI as Composer（增强图标）
-  participant Host as dsh-bce Host RPC
+  participant UI as 输入框（BCE 增强图标）
+  participant Plugin as BCE 插件
   participant MCP as bce-tool MCP
   participant BCE as Better Context Engine
-  UI->>Host: dsh-bce.enhance（草稿、工作区）
-  Host->>MCP: search_context
+  UI->>Plugin: enhance（草稿、工作区）
+  Plugin->>MCP: search_context
   MCP->>BCE: 增量索引与检索
-  Host->>MCP: enhance_prompt
-  MCP->>BCE: 重写提示词
-  Host-->>UI: 增强结果
-  UI->>UI: setDraft（保留原稿供还原）
+  Plugin->>MCP: enhance_prompt
+  MCP->>BCE: 改写提示词
+  Plugin-->>UI: 增强结果
+  UI->>UI: 原地替换草稿（支持撤销 / 还原）
 ```
 
-1. 客户端读取 Composer 草稿并解析工作区路径。
-2. Host RPC `dsh-bce.enhance` 发现 `mcp__*__search_context` 与 `mcp__*__enhance_prompt`，优先使用名称含 `bce` 的服务；若接入了按需加载模式的 MCP Hub 网关（如 Magpie），则自动回退通过 `*__find_tools` 发现并通过 `*__call_tool` 代理调用。
-3. `search_context` 执行增量索引与检索。
-4. `enhance_prompt` 重写提示词，超过 90 秒自动中止。
-5. 增强文本替换草稿，**还原** 可写回增强前的原文。
+1. 读取非空输入框草稿，并解析当前会话对应的工作区路径。
+2. 连接到已配置的 `bce-tool` MCP（通过宿主工具调用、独立 stdio 子进程或 Streamable HTTP 网关）。
+3. 调用 `search_context` 执行增量索引与代码检索。
+4. 调用 `enhance_prompt` 改写提示词（默认 90 秒超时）。
+5. 原地替换草稿，并保留撤销或一键还原原文能力。
 
 > [!IMPORTANT]
-> bce-tool 必须带 `--no-webbrowser-enhance-prompt` 启动，否则 `enhance_prompt` 会阻塞在本地审查页，最终超时。
+> `bce-tool` 必须带 `--no-webbrowser-enhance-prompt` 启动，否则 `enhance_prompt` 会阻塞在本地审查页直至超时。自行拉起 stdio 子进程的插件（Paseo、PI-Desktop、Kettu）会自动追加该参数；使用宿主托管 MCP 或 HTTP 网关（DSH、EnsoCode、Magpie HTTP）时，请务必在 MCP 参数中显式加上。
 
-## 环境要求
+## Magpie MCP Hub
+
+如果你通过 **Magpie MCP Hub** 统一托管 MCP（包括开启按需加载模式）：
+
+- **DeepSeek Harness**：同时兼容全量展开与按需加载模式（自动走 `find_tools` + `call_tool` 代理）。请在 Magpie 中确认已为 `dsh` 勾选 `bce`，并在 `bce` 启动参数中加上 `--no-webbrowser-enhance-prompt`。
+- **EnsoCode**：支持独立 MCP 配置与 MCP Hub 全量展开前缀模式（`bce__search_context` / `bce__enhance_prompt`）。在 Magpie 等网关中，下游服务名**必须命名为 `bce`**（按 Enso 宿主白名单仅匹配 `bce__*` 前缀），并确保启动参数含 `--no-webbrowser-enhance-prompt`。按需加载代理模式（`find_tools` / `call_tool`）因 Enso 宿主工具权限目前仅校验工具名而不限定代理目标作用域，0.1.7 暂不启用。
+- **Paseo**：开启 Magpie MCP Hub 后，`~/.claude.json` 与 `~/.codex/config.toml` 中的 `bce` stdio 条目会被替换为网关 HTTP 条目。Paseo 版会自动回退读取 `~/.config/magpie/library.json`（或 `$XDG_CONFIG_HOME/magpie/library.json`）中的原始 stdio `bce` 条目，并自动追加 `--no-webbrowser-enhance-prompt`。
+- **PI-Desktop**：同时支持 PI-Desktop 自身配置的独立 MCP（`.agents/servers/*.json`）、Magpie MCP Hub HTTP 网关（全量前缀与 `find_tools` + `call_tool` 按需加载双模式），以及 `~/.config/magpie/library.json`（和 Claude Code / Codex）的 stdio 回退读取。若经 HTTP 网关调用，请确保网关内 `bce` 参数包含 `--no-webbrowser-enhance-prompt`。
+- **Kettu**：默认「自动识别」模式并行扫描 Kettu MCP 库（`list_mcp_servers` / `read_mcp_server`）与 Magpie（`~/.config/magpie/library.json`），可直接零配置拉起 Magpie 中的 stdio `bce` 条目并自动追加 `--no-webbrowser-enhance-prompt`；若连接 Magpie HTTP 网关（同时支持全量前缀与 `find_tools` + `call_tool` 按需代理），受 Kettu `network.custom` 限制需在插件设置切为「手动 HTTP」并粘贴面板中自动识别出的地址。
+
+## DeepSeek Harness
+
+DeepSeek Harness 插件位于 [`dsh/`](dsh/) 目录（npm 包名 `dsh-bce`，web 与 Desktop 共用同一客户端构建）。
+
+### 核心特性
+
+- **一键增强**：位于插槽 `conversation.input.left`（order `-40`），紧挨附件按钮。
+- **感知工作区**：先增量 `search_context`，再 `enhance_prompt`。
+- **状态清晰**：草稿为空时禁用；进行中显示 **提示增强中**、边缘流动光环，并锁定重复点击。
+- **可还原**：增强成功后可点 **还原** 恢复原稿。
+- **零额外配置**：复用 profile 中的 `bce-tool` MCP，凭证不会下发到前端界面。
+
+### 环境要求
 
 | 组件 | 约束 |
 | :--- | :--- |
@@ -108,8 +112,6 @@ sequenceDiagram
 | 工作区 | Git 仓库；非 Git 目录需 MCP 启用 `--allow-non-git` |
 
 web 与 Desktop 的 MCP 和插件安装相互隔离，需要分别配置。
-
-## 安装
 
 ### 1. 注册 bce-tool MCP
 
@@ -144,9 +146,9 @@ web 与 Desktop 的 MCP 和插件安装相互隔离，需要分别配置。
 | `command` | Desktop / Electron 建议使用 `npx` 绝对路径，图形界面的 `PATH` 通常不含 nvm。 |
 | `toolCallTimeoutMs` | 索引超时，与插件 90 秒的增强中止相互独立。 |
 
-### 2. 安装插件
+### 2. 安装并重启
 
-直接从 npm 安装已构建好的包，无需本地构建。
+直接从 npm 安装已构建好的包，无需本地构建：
 
 ```sh
 # web
@@ -156,16 +158,7 @@ dsh plugin --profile web add dsh-bce
 dsh plugin --profile desktop add dsh-bce
 ```
 
-若打包版 Desktop 实际启动的是其数据目录下的 `web` profile，请对该 profile 执行安装。
-
-后续更新时，将包名换成 `dsh-bce@latest` 再执行一次即可。
-
-### 3. 重启
-
-完全退出 DeepSeek Harness 后重新启动。
-
-> [!TIP]
-> 宿主与客户端插件在进程启动时加载，仅刷新窗口不会生效。
+后续更新时将包名换成 `dsh-bce@latest` 再执行一次即可。宿主与客户端插件在进程启动时加载，安装后请**完全退出并重启** DeepSeek Harness。
 
 ### 从源码构建（可选）
 
@@ -173,35 +166,23 @@ dsh plugin --profile desktop add dsh-bce
 git clone https://github.com/linqiu919/dsh-bce.git
 cd dsh-bce
 pnpm install && pnpm build
-dsh plugin --profile web add "$(pwd)"
+dsh plugin --profile web add "$(pwd)/dsh"
 ```
-
-## Magpie MCP Hub
-
-如果你通过 **Magpie MCP Hub** 统一托管 MCP（包括开启按需加载模式）：
-
-- **DeepSeek Harness**：同时兼容全量展开与按需加载模式（自动走 `find_tools` + `call_tool` 代理）。请在 Magpie 中确认已为 `dsh` 勾选 `bce`，并在 `bce` 启动参数中加上 `--no-webbrowser-enhance-prompt`。
-- **Paseo**：开启 Magpie MCP Hub 后，`~/.claude.json` 与 `~/.codex/config.toml` 中的 `bce` stdio 条目会被替换为网关 HTTP 条目。Paseo 版会自动回退读取 `~/.config/magpie/library.json`（或 `$XDG_CONFIG_HOME/magpie/library.json`）中的原始 stdio `bce` 条目，并自动追加 `--no-webbrowser-enhance-prompt`。
-- **EnsoCode**：支持独立 MCP 配置与 MCP Hub 全量展开前缀模式（`bce__search_context` / `bce__enhance_prompt`）。在 Magpie 等网关中，下游服务名**必须命名为 `bce`**（插件按 Enso 宿主白名单仅匹配 `bce__*` 前缀，不匹配其他前缀），并确保启动参数含 `--no-webbrowser-enhance-prompt`。按需加载代理模式（`find_tools` / `call_tool`）因 Enso 宿主工具权限目前仅校验工具名而不限定代理目标作用域，0.1.7 暂不启用。
-- **PI-Desktop**：同时支持 PI-Desktop 自身配置的独立 MCP（`.agents/servers/*.json`）、Magpie MCP Hub HTTP 网关（全量前缀与 `find_tools` + `call_tool` 按需加载双模式），以及 `~/.config/magpie/library.json`（和 Claude Code / Codex）的 stdio 回退读取。若经 HTTP 网关调用，请确保网关内 `bce` 参数包含 `--no-webbrowser-enhance-prompt`。
-- **Kettu**：默认「自动识别」模式并行扫描 Kettu MCP 库（`list_mcp_servers` / `read_mcp_server`）与 Magpie（`~/.config/magpie/library.json`），可直接零配置拉起 Magpie 中的 stdio `bce` 条目并自动追加 `--no-webbrowser-enhance-prompt`；若连接 Magpie HTTP 网关（同时支持全量前缀与 `find_tools` + `call_tool` 按需代理），受 Kettu `network.custom` 限制需在插件设置切为「手动 HTTP」并粘贴面板中自动识别出的地址。
 
 ## EnsoCode
 
-同一个增强图标也作为 [EnsoCode](https://github.com/J3n5en/EnsoCode) 插件放在 [`enso/`](enso/)。交互与 DeepSeek Harness 版一致：带星芒的 B 字图标、锥形渐变光环、状态颜色、还原，以及中英文案；按钮为 25px 圆角方形，与 Enso 输入框的原生按钮协调。底层换成 Enso 的插件 API，不再走 DSH Host RPC。需要 EnsoCode **0.2.13** 或更高版本。`enso/` 里是可直接安装的 ESM（含 `icon.png`），从 GitHub 安装时不必构建本包。Enso 0.2.14 会在设置里显示这张图标。
+[EnsoCode](https://github.com/J3n5en/EnsoCode) 插件位于 [`enso/`](enso/) 目录（插件 id 为 `dsh.bce`，需 EnsoCode **0.2.13** 或更高版本）。保留同款星芒 B 图标、锥形渐变光环、状态色、还原和中英文案，以 25px 圆角方形按钮挂在 `composer.right` 末尾，采用零构建纯 ESM 交付（含 `icon.png`）。
 
 ### 1. 注册 bce-tool MCP
 
-在 **设置 → MCP** 里添加并启用 bce-tool。桌面版请把命令写成 `npx` 的绝对路径，图形界面的 `PATH` 通常不含 nvm。
+在 **设置 → MCP** 里添加并启用 `bce-tool`（桌面版请把命令写成 `npx` 绝对路径）：
 
 | 字段 | 值 |
 | :--- | :--- |
 | 命令 | `npx` |
 | 参数 | `-y bce-tool --base-url https://your-bce-host --token *** --no-webbrowser-enhance-prompt` |
 
-必须带 `--no-webbrowser-enhance-prompt`，否则 `enhance_prompt` 会停在本地审查页直到超时。目录不是 Git 仓库时再加上 `--allow-non-git`。BCE 地址和 Token 只留在这条 MCP 配置里，插件读不到。
-
-有多个服务提供 `enhance_prompt` 时，打开插件行的齿轮，填写 **MCP server**。留空则优先名称含 `bce` 的服务，否则用第一个。
+非 Git 目录再加上 `--allow-non-git`。有多个服务提供 `enhance_prompt` 时，可在插件设置填写 **MCP server**（留空则优先名称含 `bce` 的服务）。
 
 ### 2. 安装并启用
 
@@ -211,136 +192,108 @@ dsh plugin --profile web add "$(pwd)"
 https://github.com/linqiu919/dsh-bce/tree/main/enso
 ```
 
-新安装的插件默认停用，需要手动启用。命令行：
+或使用命令行：
 
 ```sh
 enso-server plugin install https://github.com/linqiu919/dsh-bce/tree/main/enso
 enso-server plugin enable dsh.bce
 ```
 
-插件 id 是 `dsh.bce`。Enso 要求带点的反向域名（`^[a-z][a-z0-9]*(\.[a-z0-9]+)+$`），因此不带命名空间的 `dshbce` 会被拒绝。更新检查只比较清单里的 `version`，不会自动安装。
+### 与 DeepSeek Harness 版的主要差异
 
-### 3. 使用
-
-打开项目，在输入框写入非空草稿，点击工具行末尾的增强图标。**还原** 写回这一轮连续增强之前的第一份草稿；中间没有改过字时，再次增强仍保留那一份原文。
-
-### 和 DeepSeek Harness 版的差异
-
-| | DeepSeek Harness | EnsoCode |
-| :--- | :--- | :--- |
-| 插槽 | `conversation.input.left` | `composer.right`，排在工具行和「…」之后，不受工具行布局影响，始终是最后一个图标 |
-| 工作区 | 会话 cwd 与工作区注册表 | 会话的 `projectRoot`。没有本机项目时提示 **请先打开一个工作区。** |
-| 写回草稿 | `setDraft`（不进撤销栈） | `replaceDraft`，并核对点击前读到的 generation / rev。草稿在此期间被改过，或含有文件、会话引用时，不会覆盖。 |
-| 索引与增强时限 | 索引走 MCP `toolCallTimeoutMs`，重写在 90 秒中止 | 整次点击共用 90 秒（`timeoutMs: 90000`）。插件提前 1.5 秒返回，以便界面显示明确的超时文案。`mcp.call` 仍然没有取消参数，进行中的工具要等这 90 秒的宿主预算触发后才会被中止。 |
-| 含引用或超过 32KB 的草稿 | `setDraft` 直接写文本 | `readDraft` 只给纯文本和 `hasReferences`。没有分段、补丁或部分编辑接口，`replaceDraft` 在草稿含有文件或会话引用时直接拒绝，`setText` 会丢掉引用卡片。此时插件不改草稿，并提供 **复制增强结果**（宿主剪贴板，上限 1MB）。 |
-| 语言 | profile 语言（zh / en） | 宿主若提供 `enso.locale` 则用它。Enso 0.2.13 没有这项，因此先看页面语言，再看浏览器语言。 |
-| 安装 | `dsh plugin add` | 上面的 GitHub 目录链接。安装和启用是两步。 |
-
-Cmd/Ctrl+Z 仍然不能撤销被替换的草稿，请用 **还原**。
+- **插槽**：`composer.right`，固定排在工具行和「…」之后。
+- **超时预算**：索引与增强共用 90 秒宿主时限（`timeoutMs: 90000`）。
+- **含引用或超 32KB 草稿**：含文件或会话引用时 `replaceDraft` 不覆盖引用卡片，插件保留原草稿并提供 **复制增强结果**。
+- **撤销**：Cmd/Ctrl+Z 无法撤销写回草稿，请使用 **还原**。
 
 ## Paseo
 
-同款增强图标也做成了 [Paseo](https://paseo.sh) 插件，在 [`paseo/`](paseo/) 目录。它把星芒 B 图标放在运行中 agent 的输入框工具栏，同样有 busy 光环、状态文字、还原和中英文案。daemon 和客户端都需要 Paseo **0.17.4** 或更高版本。
+[Paseo](https://paseo.sh) 插件位于 [`paseo/`](paseo/) 目录（插件 id 为 `dsh-bce`，daemon 与客户端均需 Paseo **0.17.4** 或更高版本）。在运行中 agent 的输入框工具栏（`addComposerItem`）渲染星芒 B 图标，提供 busy 光环、状态文案、还原与中英文适配。
 
-Paseo 插件无法调用 Claude Code 或 Codex 自己持有的 MCP，所以插件会在 daemon 上单独启动一个 bce-tool：所有 agent 和窗口共用一个进程，开始输入草稿时在后台预先启动，空闲 10 分钟后退出，不影响 Paseo 启动速度。它复用你已有的 bce 条目，不保存 Token。
+由于 Paseo 插件无法直接调用 Claude Code 或 Codex 持有的 MCP，插件会在 daemon 上维护单个共享的 `bce-tool` 子进程（输入草稿时后台预热，空闲 10 分钟自动回收），复用你在 Claude Code（`~/.claude.json`）、Codex（`~/.codex/config.toml`）或 Magpie（`~/.config/magpie/library.json`）中的 stdio `bce` 条目，并自动追加 `--no-webbrowser-enhance-prompt`。
 
-### 1. 注册 bce-tool MCP
+### 安装方式
 
-在 Claude Code（`~/.claude.json`）、Codex（`~/.codex/config.toml`）或 Magpie（`~/.config/magpie/library.json`）中保留一个 stdio 的 `bce` 条目，配置方法见[安装](#安装)。插件会选名称含 `bce` 的条目（按 Claude Code → Codex → Magpie 顺序），并自动加上 `--no-webbrowser-enhance-prompt`。也可以在插件设置里指定条目名称，或直接填写完整命令行。
-
-### 2. 安装
-
-先在 **设置 → 插件** 中打开插件总开关（只需一次），然后从 [Paseo 插件市场](https://paseo.sh/plugins) 安装（在应用内搜索 “BCE 提示词增强”，或执行）：
+先在 **设置 → 插件** 中打开插件总开关，再从 [Paseo 插件市场](https://paseo.sh/plugins) 安装（在应用内搜索「BCE 提示词增强」，或执行）：
 
 ```bash
 paseo plugin add linqiu919/dsh-bce
 ```
 
-市场锁定的是审核过的提交，可能落后于 `main`。想直接跟随 `main`，可以从 GitHub 安装：
+如需直接跟随 `main` 分支或从本地安装：
 
 ```bash
 paseo plugin add github:linqiu919/dsh-bce:paseo
-```
-
-从本地克隆安装：
-
-```bash
+# 或本地路径
 paseo plugin install /absolute/path/to/dsh-bce/paseo
-paseo plugin reload dsh-bce   # 修改源码后执行
+paseo plugin reload dsh-bce
 ```
 
-插件 id 是 `dsh-bce`。`paseo plugin ls` 中应显示为 `running`；`paseo plugin logs dsh-bce` 可以查看 bce-tool 的启动错误，敏感信息已打码。
-
-### 3. 使用
-
-打开一个已经发过消息的 agent，输入草稿，点击输入框工具栏里的增强图标。**设置 → 插件 → BCE Prompt Enhance（齿轮）→ 检测** 可以查看插件实际启动的命令。
-
-### 和 DeepSeek Harness 版的差异
-
-| | DeepSeek Harness | Paseo |
-| :--- | :--- | :--- |
-| 插槽 | `conversation.input.left` | 输入框工具栏的 `addComposerItem`。位置由 Paseo 决定，手机和窄窗口中会收进溢出菜单。 |
-| MCP | 宿主的 `ctx.tools.execute` | 插件自己通过 stdio 启动的 bce-tool 子进程，命令来自 Claude Code / Codex / Magpie 条目或设置页 |
-| 工作区 | 会话 cwd 与工作区注册表 | Paseo 的输入框 API 不提供所属 agent，插件用草稿文本匹配各运行中 agent 的输入框，再读取该 agent 的 cwd。新建 agent 的草稿框和新建工作区页面只显示提示。 |
-| busy 光环 | CSS conic 渐变 | 同色的 React Native 动画 |
-| 安装 | `dsh plugin add` | `paseo plugin add`，从 GitHub 或本地路径安装 |
+打开已有消息的 agent 输入草稿点击增强即可；在 **设置 → 插件 → BCE Prompt Enhance（齿轮）→ 检测** 可核对解析出的启动命令。
 
 ## PI-Desktop
 
-零依赖的 [PI-Desktop](https://github.com/vastsa/PI-Desktop) 插件位于 [`pi-desktop/`](pi-desktop/) 目录（插件 id 为 `dsh.bce`，需 PI-Desktop **0.25.0-beta.2** 及以上）。插件接入 PI-Desktop 原生的 `composerTransforms` 契约（仅申请中等权限 `composer.transform`），由宿主原生负责一键异步替换草稿、保留行内 `@` 文件引用、防草稿覆盖与一步还原，无需额外前端代码。
+零依赖的 [PI-Desktop](https://github.com/vastsa/PI-Desktop) 插件位于 [`pi-desktop/`](pi-desktop/) 目录（插件 id 为 `dsh.bce`，需 PI-Desktop **0.25.0-beta.2** 及以上）。接入 PI-Desktop 原生 `composerTransforms` 契约（仅申请中等权限 `composer.transform`），由宿主原生负责一键异步替换、保留行内 `@` 文件引用、防草稿覆盖与一步还原。
 
-### 1. MCP 配置发现顺序
-
-PI-Desktop 未向插件暴露直接调用宿主用户 MCP 的 API，插件按以下优先级复用你本机已有的 `stdio` 与 Streamable `http` MCP 配置（若靠前的 HTTP 网关不可达或未暴露 `bce`，会自动回退到下一个候选源）：
+### MCP 发现顺序
 
 1. **插件设置自定义命令**（`command`）— stdio 启动 `bce-tool`
-2. **PI-Desktop 独立 MCP 配置**（`<项目>/.agents/servers/*.json` → `~/.agents/servers/*.json`）— 优先直连 `bce` 条目，其次 Magpie 等 MCP Hub HTTP 网关
-3. **Claude Code / Codex / Magpie 配置**（`~/.claude.json`、`~/.codex/config.toml`、`~/.config/magpie/library.json`）— 优先直连 `bce` 条目，其次 HTTP 网关兜底
+2. **PI-Desktop 独立 MCP 配置**（`<项目>/.agents/servers/*.json` → `~/.agents/servers/*.json`）— 优先直连 `bce` 条目，其次 Magpie 等 HTTP 网关
+3. **Claude Code / Codex / Magpie**（`~/.claude.json`、`~/.codex/config.toml`、`~/.config/magpie/library.json`）— 优先直连 `bce`，其次 HTTP 网关兜底
 
-stdio 方式会自动追加 `--no-webbrowser-enhance-prompt`；若经 Magpie MCP Hub HTTP 网关调用（同时支持全量前缀与 `find_tools` + `call_tool` 按需加载模式），请确认网关里的 `bce` 参数已包含 `--no-webbrowser-enhance-prompt`。
+### 安装方式
 
-### 2. 安装与验证
-
-在 PI-Desktop 中打开 **扩展 → 插件 → 导入**，选择本地 `pi-desktop/` 目录或无压缩的 `.piplug` 安装包，启用并授予 `composer.transform` 权限即可。
-
-在命令面板执行 **BCE: Check detected MCP server** 可查看当前命中的配置源及脱敏后的启动命令或网关地址。点击输入框发送按钮旁的 **用 BCE 增强提示词** 按钮即可一键自动索引并替换草稿，点击撤销按钮可恢复原文。
+直接从 [PI-Desktop 官方插件市场](https://plugins.aiuo.net/plugins/dsh.bce) 安装 `dsh.bce`，或在 **扩展 → 插件 → 导入** 中选择本地 `pi-desktop/` 目录（或 `.piplug` 安装包）并授予 `composer.transform` 权限。可在命令面板运行 **BCE: Check detected MCP server** 查看命中的配置源。
 
 ## Kettu
 
 运行在 QuickJS 沙箱中的 [Kettu](https://github.com/KettuAI/Kettu) 插件位于 [`kettu/`](kettu/) 目录（插件 id 为 `dsh-bce`，需 Kettu **0.1.109** 及以上），通过 Kettu 原生 `slots` 与 `views` 接入：
 
-- **输入框增强按钮（`composer.action`）**：桌面端与 Web 端均在输入框渲染统一星芒 B 单色 SVG 图标，点击后先 `search_context` 再 `enhance_prompt`，原地替换草稿并自带 `⌘Z / Ctrl+Z` 撤销与防草稿覆盖保护。
-- **还原入口与实时进度条**：在输入框 `+` 菜单提供 **还原增强前原稿**（`menu.item`），并在输入框下方状态栏（`statusbar.item`）实时展示连接 → 索引代码库 → 生成增强稿分阶段进度条，完成后自动收起。
+- **输入框增强按钮（`composer.action`）**：桌面端与 Web 端均在输入框渲染星芒 B 单色 SVG 图标，点击后先 `search_context` 再 `enhance_prompt`，原地替换草稿并支持 `⌘Z / Ctrl+Z` 撤销与防草稿覆盖保护。
+- **还原入口与实时进度**：在输入框 `+` 菜单提供 **还原增强前原稿**（`menu.item`），并在已有会话通过输入框下方状态栏（`statusbar.item`）、在新对话通过原地刷新 `ui.toast` 实时展示连接 → 索引 → 改写进度。
 - **自动识别（优先 Stdio）+ 手动兜底**：自动扫描 Kettu MCP 库与 Magpie（`~/.config/magpie/library.json`），本地 stdio `bce` / Magpie 零配置即用；若命中 Kettu 沙箱遮蔽密钥的 Stdio 或本机 HTTP 地址，插件设置页与侧边面板会自动回显可一键复制的命令/地址并引导切为手动模式。
-- **插件页状态卡片与侧边面板**：插件设置页实时显示自动识别标志（`已识别到` / `需补填` / `未识别到`），侧边面板提供连接测试、页面快速增强与最近 20 条增强历史。
+- **插件页状态卡片与侧边面板**：插件设置页实时展示自动识别标志（`已识别到` / `需补填` / `未识别到`），侧边面板提供连接测试、页面快速增强与最近 20 条增强历史。
 
 ### 安装方式
 
-- **Kettu Marketplace**：审核上架后可在市场直接搜索 **BCE** 安装，或在 **Marketplace → 已安装 → 插件 → 添加插件** 中选择 GitHub 目录 `https://github.com/linqiu919/dsh-bce/tree/main/kettu`。
+- **Kettu Marketplace**：审核上架后在市场直接搜索 **BCE** 安装，或在 **Marketplace → 已安装 → 插件 → 添加插件** 中使用 GitHub 目录 `https://github.com/linqiu919/dsh-bce/tree/main/kettu`。
 - **本地目录**：在 Kettu 中打开 **Marketplace → 已安装 → 插件 → 添加插件**，选择本地 `kettu/` 目录并同意权限即可。
 
-## 使用
+## 仓库结构
 
-1. 打开工作区。
-2. 在 Composer 中输入非空提示词。
-3. 点击增强图标，状态显示 **提示增强中**。
-4. 完成后草稿被替换；点击 **还原** 可恢复原文。
+```text
+.
+├── dsh/          # DeepSeek Harness 插件（npm 包名：dsh-bce）
+├── enso/         # EnsoCode 插件（零构建纯 ESM，id：dsh.bce）
+├── paseo/        # Paseo 插件（Daemon + React Native，id：dsh-bce）
+├── pi-desktop/   # PI-Desktop 插件（零依赖 ESM，id：dsh.bce）
+├── kettu/        # Kettu 插件（QuickJS 单文件，id：dsh-bce）
+├── docs/         # 顶图与各平台演示动图 / 视频
+└── test/         # 跨平台清单与 EnsoCode 单元测试
+```
+
+在仓库根目录可直接执行：
+
+```sh
+pnpm install
+pnpm build       # 构建 dsh/
+pnpm typecheck   # 类型检查 dsh/
+pnpm test        # 运行 EnsoCode 与清单校验测试
+```
 
 ## 常见问题
 
 | 现象 | 原因 | 处理 |
 | :--- | :--- | :--- |
-| 未检测到 BCE MCP | 当前 profile 未加载 `enhance_prompt`（或 MCP Hub 未暴露） | 按上文添加 MCP（含 `--no-webbrowser-enhance-prompt`）后重启。web 与 Desktop 需分别配置；若使用 Magpie MCP Hub，请确认在 Magpie 中已为 `dsh` 启用 `bce`。 |
+| 未检测到 BCE MCP | 当前环境未配置 `enhance_prompt` 或 MCP Hub 未暴露 | 按上文添加带 `--no-webbrowser-enhance-prompt` 的 `bce-tool` MCP 后重启；如使用 Magpie MCP Hub，请确认已启用 `bce`。 |
 | 请先打开一个工作区 | 会话未绑定工作区根目录 | 选择工作区后重试。 |
-| 增强耗时较长 | 增强延迟与 BCE 引擎配置的增强模型直接相关：`enhance_prompt` 由该模型生成，耗时取决于模型推理速度、输出长度与上游负载 | 在 BCE 引擎中改用响应更快的增强模型，或检查模型服务的负载。插件本身只负责调用和写回，不影响生成耗时。 |
-| 增强超时（90 秒） | 审查页阻塞，或 BCE 增强模型响应过慢 | 确认已加 `--no-webbrowser-enhance-prompt`；仍超时则在 BCE 引擎中更换更快的增强模型。索引耗时由 `toolCallTimeoutMs` 控制，不受 90 秒限制。 |
-| 不是 Git 仓库 | bce-tool 默认行为 | 添加 `--allow-non-git`。 |
-| 项目过大，无法索引 | bce-tool 体积限制 | 使用 `.gitignore` / `.bceignore` 缩小范围。 |
-| 更新后点击无响应 | 进程未重新加载 | 完全退出后重启。 |
-| Cmd/Ctrl+Z 无法撤销 | `setDraft` 不进入 Composer 撤销栈 | 使用 **还原**。 |
-| 输入框不渲染 Markdown | Composer 是纯文本草稿加文件引用 chip | 增强结果使用纯文本。 |
-
-**为什么前端不直连 BCE？** BCE 服务端没有 CORS，而且 Token 只能留在 Host 端。增强图标通过 Host RPC 调用已配置的 MCP 工具。
+| 增强耗时较长 | 耗时取决于 BCE 引擎中配置的增强模型推理速度、输出长度与上游负载 | 在 BCE 引擎中更换更快的增强模型，或检查模型服务负载。 |
+| 增强超时（90 秒） | 本地审查页阻塞，或 BCE 增强模型响应过慢 | 确认已加 `--no-webbrowser-enhance-prompt`；仍超时则在 BCE 引擎中更换更快的增强模型。 |
+| 不是 Git 仓库 | `bce-tool` 默认行为 | 添加 `--allow-non-git`。 |
+| 项目过大，无法索引 | `bce-tool` 体积限制 | 使用 `.gitignore` / `.bceignore` 缩小索引范围。 |
+| 更新后点击无响应（DSH） | 进程未重新加载 | 完全退出后重启。 |
+| Cmd/Ctrl+Z 无法撤销（DSH / EnsoCode） | 程序写回不进入输入框撤销栈 | 使用 **还原** 按钮。 |
+| 输入框不渲染 Markdown | 输入框为纯文本草稿加文件引用 chip | 增强结果保持纯文本。 |
 
 ## 许可
 

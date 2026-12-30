@@ -1,37 +1,39 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="DeepSeek Harness and Better Context Engine" width="240" />
+<img src="docs/banner.png" alt="Better Context Engine Plugins" width="240" />
 
-# dsh-bce
+# BCE Plugins
 
-**Context-aware prompt enhancement for the DeepSeek Harness composer, powered by your Better Context Engine MCP.**
+**Context-aware prompt enhancement plugins for AI coding clients, powered by your [Better Context Engine (BCE)](https://github.com/linqiu919/better-context-engine) MCP.**
 
-[![npm](https://img.shields.io/npm/v/dsh-bce?color=4D6BFE)](https://www.npmjs.com/package/dsh-bce) [![License](https://img.shields.io/badge/license-MIT-3DA639)](#license) [![Node.js](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24-339933?logo=node.js&logoColor=white)](#requirements) [![Platform](https://img.shields.io/badge/DeepSeek%20Harness-web%20%7C%20Desktop-1F2937)](https://github.com/deepseek-ai/deepseek-harness) [![DSH](https://img.shields.io/badge/DSH-0.1.1--rc.2%20~%200.2.2--rc.1-4D6BFE)](#requirements)
+[![npm](https://img.shields.io/npm/v/dsh-bce?label=dsh-bce&color=4D6BFE)](https://www.npmjs.com/package/dsh-bce) [![License](https://img.shields.io/badge/license-MIT-3DA639)](#license) [![Platforms](https://img.shields.io/badge/platforms-DSH%20%7C%20EnsoCode%20%7C%20Paseo%20%7C%20PI--Desktop%20%7C%20Kettu-1F2937)](#supported-platforms) [![BCE](https://img.shields.io/badge/engine-Better%20Context%20Engine-4D6BFE)](https://github.com/linqiu919/better-context-engine)
 
 English · [简体中文](README.zh.md)
 
 <sub>Friends · <a href="https://github.com/J3n5en/EnsoCode"><img src="docs/ensocode.png" alt="" width="18" height="18" valign="middle" /> EnsoCode</a></sub>
 
-[Platforms](#supported-platforms) · [Demo](#demo) · [Features](#features) · [How it works](#how-it-works) · [Installation](#installation) · [Magpie MCP Hub](#magpie-mcp-hub) · [EnsoCode](#ensocode) · [Paseo](#paseo) · [PI-Desktop](#pi-desktop) · [Kettu](#kettu) · [Usage](#usage) · [FAQ](#faq)
+[Platforms](#supported-platforms) · [Demo](#demo) · [How it works](#how-it-works) · [Magpie MCP Hub](#magpie-mcp-hub) · [DeepSeek Harness](#deepseek-harness) · [EnsoCode](#ensocode) · [Paseo](#paseo) · [PI-Desktop](#pi-desktop) · [Kettu](#kettu) · [Repository layout](#repository-layout) · [FAQ](#faq)
 
 </div>
 
 ---
 
-`dsh-bce` adds an enhance icon next to the composer's attach button. One click incrementally indexes the current workspace through the Better Context Engine (BCE) MCP server already configured in your profile, then rewrites the draft into a context-rich prompt.
+This repository (originally `dsh-bce`) collects native composer prompt-enhancement plugins for five AI coding clients. Every plugin adds an enhance action to the composer, incrementally indexes the active workspace through your existing [bce-tool](https://github.com/linqiu919/bce-tool-rs) MCP (`search_context`), and rewrites the draft with codebase context (`enhance_prompt`) — without auto-sending.
 
 > [!NOTE]
-> The plugin stores no BCE base URL or token. Credentials live only in the active profile's MCP entry and are used by bce-tool on the host; they are never sent to the UI (the web page or the Desktop window).
+> Plugins reuse your existing MCP configuration and do not upload or persist BCE tokens outside your local setup. All secrets are redacted in logs and UI feedback.
 
 ## Supported platforms
 
-- **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** (web and Desktop): DSH 0.1.1-rc.2 ~ 0.3.0-rc.1. Install `dsh-bce` from npm. See [Installation](#installation).
-- **[EnsoCode](https://github.com/J3n5en/EnsoCode)**: Enso 0.2.13 or later. Install `dsh.bce` from the EnsoCode plugin market or this repo's `enso` directory. See [EnsoCode](#ensocode).
-- **[Paseo](https://paseo.sh)**: Paseo 0.17.4 or later. Search "BCE" in the Paseo plugin registry and install it. See [Paseo](#paseo).
-- **[PI-Desktop](https://github.com/vastsa/PI-Desktop)**: PI-Desktop 0.25.0-beta.2 or later. Install `dsh.bce` from the [PI-Desktop Plugin Market](https://plugins.aiuo.net/plugins/dsh.bce) or import [`pi-desktop/`](pi-desktop/). See [PI-Desktop](#pi-desktop).
-- **[Kettu](https://github.com/KettuAI/Kettu)**: Kettu 0.1.109 or later (QuickJS sandbox plugin in [`kettu/`](kettu/)). Auto-detects BCE from Kettu's MCP library or Magpie (`~/.config/magpie/library.json`). See [Kettu](#kettu).
+| Platform | Directory | ID / Package | Version | Install |
+| :--- | :--- | :--- | :--- | :--- |
+| **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** | [`dsh/`](dsh/) | `dsh-bce` (npm) | DSH `0.1.1-rc.2` – `0.3.0-rc.1` | `dsh plugin --profile web add dsh-bce` |
+| **[EnsoCode](https://github.com/J3n5en/EnsoCode)** | [`enso/`](enso/) | `dsh.bce` | Enso `>=0.2.13` | EnsoCode Plugin Market / GitHub [`enso/`](enso/) |
+| **[Paseo](https://paseo.sh)** | [`paseo/`](paseo/) | `dsh-bce` | Paseo `>=0.17.4` | [Paseo Registry](https://paseo.sh/plugins) (`paseo plugin add linqiu919/dsh-bce`) |
+| **[PI-Desktop](https://github.com/vastsa/PI-Desktop)** | [`pi-desktop/`](pi-desktop/) | `dsh.bce` | PI-Desktop `>=0.25.0-beta.2` | [PI-Desktop Market](https://plugins.aiuo.net/plugins/dsh.bce) / local [`pi-desktop/`](pi-desktop/) |
+| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | Kettu `>=0.1.109` | Kettu Marketplace / GitHub [`kettu/`](kettu/) |
 
-All five use the same bce-tool MCP (`search_context` + `enhance_prompt`).
+All five call the same `bce-tool` MCP (`search_context` + `enhance_prompt`). Each directory is self-contained so GitHub-based clients can install directly from their subdirectory without a root build step.
 
 ## Demo
 
@@ -51,53 +53,55 @@ All five use the same bce-tool MCP (`search_context` + `enhance_prompt`).
   <sub>Kettu · 2× speed · <a href="docs/demo-kettu.mp4">Download MP4</a></sub>
 </div>
 
-## Features
-
-- **One-click enhancement** – the icon sits on `conversation.input.left` (order `-40`), right next to the attach button.
-- **Workspace-aware** – runs an incremental `search_context` before `enhance_prompt`, so the rewrite is grounded in your code.
-- **Clear feedback** – disabled on an empty draft; while running it shows **Enhancing prompt…**, an animated edge ring, and locks further clicks.
-- **Reversible** – **Restore original** brings back the pre-enhancement draft.
-- **Zero extra config** – reuses the profile's bce-tool MCP; no plugin-side BCE settings form.
-- **One bundle** – web and Desktop share the same client build.
-
-## Overview
-
-| Item | Value |
-| :--- | :--- |
-| Host | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`web` / Desktop) |
-| Engine | [Better Context Engine](https://github.com/linqiu919/better-context-engine) |
-| MCP server | [bce-tool](https://github.com/linqiu919/bce-tool-rs) (`search_context`, `enhance_prompt`) |
-| Client platform | `dsh.client.platform: web` (shared by web and Desktop) |
-| Enhance timeout | 90 s (`ENHANCE_TIMEOUT_MS`) |
-| Index timeout | MCP `toolCallTimeoutMs` |
-
 ## How it works
 
 ```mermaid
 sequenceDiagram
-  participant UI as Composer (enhance icon)
-  participant Host as dsh-bce Host RPC
+  participant UI as Composer (BCE icon)
+  participant Plugin as BCE Plugin
   participant MCP as bce-tool MCP
   participant BCE as Better Context Engine
-  UI->>Host: dsh-bce.enhance(draft, workspace)
-  Host->>MCP: search_context
+  UI->>Plugin: enhance(draft, workspace)
+  Plugin->>MCP: search_context
   MCP->>BCE: incremental index + retrieval
-  Host->>MCP: enhance_prompt
+  Plugin->>MCP: enhance_prompt
   MCP->>BCE: rewrite prompt
-  Host-->>UI: enhanced prompt
-  UI->>UI: setDraft (original kept for Restore)
+  Plugin-->>UI: enhanced prompt
+  UI->>UI: replace draft (undo / restore available)
 ```
 
-1. The client reads the composer draft and resolves the workspace path.
-2. Host RPC `dsh-bce.enhance` locates `mcp__*__search_context` and `mcp__*__enhance_prompt`; servers whose name contains `bce` are preferred. When an MCP Hub gateway (such as Magpie) runs in on-demand mode, it falls back to discovering them via `*__find_tools` and invoking them through `*__call_tool`.
-3. `search_context` performs incremental indexing and retrieval.
-4. `enhance_prompt` rewrites the prompt, aborted after 90 s.
-5. The enhanced text replaces the draft. **Restore original** writes back the previous prompt.
+1. Reads the non-empty composer draft and resolves the active workspace path.
+2. Connects to your configured `bce-tool` MCP (via host tool execution, managed stdio child process, or Streamable HTTP gateway).
+3. Runs `search_context` for incremental workspace indexing and retrieval.
+4. Runs `enhance_prompt` to rewrite the draft (90 s timeout).
+5. Replaces the draft in place and preserves a way to undo or restore the original text.
 
 > [!IMPORTANT]
-> bce-tool must be started with `--no-webbrowser-enhance-prompt`. Without it, `enhance_prompt` waits on a local review page and the request times out.
+> `bce-tool` must be started with `--no-webbrowser-enhance-prompt`. Without it, `enhance_prompt` waits on a local review page and the request times out. Plugins that spawn stdio `bce-tool` directly (Paseo, PI-Desktop, Kettu) append this flag automatically; when using host-managed MCP or an HTTP gateway (DSH, EnsoCode, Magpie HTTP), configure it in your MCP args.
 
-## Requirements
+## Magpie MCP Hub
+
+If you manage MCP servers centrally through **Magpie MCP Hub** (including its on-demand loading mode):
+
+- **DeepSeek Harness**: Works with both full tool exposure and on-demand mode (`find_tools` + `call_tool`). In Magpie, enable `bce` for `dsh` and include `--no-webbrowser-enhance-prompt` in its args.
+- **EnsoCode**: Works with standalone MCP entries and MCP Hub full-exposure prefixed tools (`bce__search_context` / `bce__enhance_prompt`). When using Magpie MCP Hub, name the downstream server **`bce`** (other prefixes are ignored to match Enso's strict tool allowlist) and include `--no-webbrowser-enhance-prompt`. On-demand proxy mode (`find_tools` / `call_tool`) is not enabled in EnsoCode 0.1.7 because Enso's tool gate only checks tool names and cannot scope proxy targets.
+- **Paseo**: Magpie MCP Hub replaces the `bce` stdio entries in `~/.claude.json` and `~/.codex/config.toml` with the HTTP gateway entry. Paseo automatically falls back to reading the stdio `bce` entry from `~/.config/magpie/library.json` (or `$XDG_CONFIG_HOME/magpie/library.json`) and appends `--no-webbrowser-enhance-prompt` itself.
+- **PI-Desktop**: Works with standalone MCP entries in PI-Desktop (`.agents/servers/*.json`), Magpie MCP Hub HTTP gateways (both full-exposure prefixed and `find_tools` + `call_tool` on-demand modes), and stdio fallback from `~/.config/magpie/library.json` (plus Claude Code and Codex). If connecting through an HTTP gateway, make sure the gateway's `bce` args include `--no-webbrowser-enhance-prompt`.
+- **Kettu**: Default `Auto-detect` mode reads both Kettu's MCP library (`list_mcp_servers` / `read_mcp_server`) and Magpie (`~/.config/magpie/library.json`), launching stdio `bce` entries out of the box and appending `--no-webbrowser-enhance-prompt` automatically. Streamable HTTP gateways (including Magpie MCP Hub full-exposure and `find_tools` + `call_tool` on-demand modes) are supported via `Manual HTTP` mode (`network.custom` requires pasting the URL into plugin settings).
+
+## DeepSeek Harness
+
+The DeepSeek Harness plugin lives in [`dsh/`](dsh/) (published on npm as `dsh-bce`, shared by web and Desktop).
+
+### Features
+
+- **One-click enhancement** – sits on `conversation.input.left` (order `-40`), right next to the attach button.
+- **Workspace-aware** – runs an incremental `search_context` before `enhance_prompt`.
+- **Clear feedback** – disabled on an empty draft; while running it shows **Enhancing prompt…**, an animated edge ring, and locks further clicks.
+- **Reversible** – **Restore original** brings back the pre-enhancement draft.
+- **Zero extra config** – reuses the profile's `bce-tool` MCP; credentials never reach the UI.
+
+### Requirements
 
 | Component | Constraint |
 | :--- | :--- |
@@ -108,8 +112,6 @@ sequenceDiagram
 | Workspace | Git repository, unless the MCP is started with `--allow-non-git` |
 
 Web and Desktop profiles do not share MCP servers or plugin installs. Configure each one separately.
-
-## Installation
 
 ### 1. Register the bce-tool MCP
 
@@ -144,9 +146,9 @@ Add the following to the target profile's `cordis.patch.yml`:
 | `command` | On Desktop / Electron, use an absolute `npx` path — the GUI `PATH` usually omits nvm. |
 | `toolCallTimeoutMs` | Indexing budget, independent of the plugin's 90 s enhance abort. |
 
-### 2. Install the plugin
+### 2. Install and restart
 
-Install the prebuilt package from npm. No local build is required.
+Install the prebuilt package from npm (no local build required):
 
 ```sh
 # web
@@ -156,16 +158,7 @@ dsh plugin --profile web add dsh-bce
 dsh plugin --profile desktop add dsh-bce
 ```
 
-If the packaged Desktop app boots the `web` profile under its own data directory, install into that profile instead.
-
-To update later, run the same command with `dsh-bce@latest`.
-
-### 3. Restart
-
-Quit DeepSeek Harness completely and start it again.
-
-> [!TIP]
-> Host and client plugins load at process start. A soft reload of the window is not enough.
+To update later, run the same command with `dsh-bce@latest`. Quit DeepSeek Harness completely and start it again — host and client plugins load at process start.
 
 ### Build from source (optional)
 
@@ -173,174 +166,134 @@ Quit DeepSeek Harness completely and start it again.
 git clone https://github.com/linqiu919/dsh-bce.git
 cd dsh-bce
 pnpm install && pnpm build
-dsh plugin --profile web add "$(pwd)"
+dsh plugin --profile web add "$(pwd)/dsh"
 ```
-
-## Magpie MCP Hub
-
-If you manage MCP servers centrally through **Magpie MCP Hub** (including its on-demand loading mode):
-
-- **DeepSeek Harness**: Works with both full tool exposure and on-demand mode (`find_tools` + `call_tool`). In Magpie, make sure the `bce` server is enabled for `dsh` and its args include `--no-webbrowser-enhance-prompt`.
-- **Paseo**: Magpie MCP Hub replaces the `bce` stdio entries in `~/.claude.json` and `~/.codex/config.toml` with the HTTP gateway entry. Paseo automatically falls back to reading the stdio `bce` entry from `~/.config/magpie/library.json` (or `$XDG_CONFIG_HOME/magpie/library.json`) and appends `--no-webbrowser-enhance-prompt` itself.
-- **EnsoCode**: Works with standalone MCP entries and MCP Hub full-exposure prefixed tools (`bce__search_context` / `bce__enhance_prompt`). When using Magpie MCP Hub, name the downstream server **`bce`** (other prefixes are ignored to match Enso's strict tool allowlist) and include `--no-webbrowser-enhance-prompt` in its args. On-demand proxy mode (`find_tools` / `call_tool`) is not enabled in EnsoCode 0.1.7 because Enso's tool gate only checks tool names and cannot scope proxy targets.
-- **PI-Desktop**: Works with standalone MCP entries in PI-Desktop (`.agents/servers/*.json`), Magpie MCP Hub HTTP gateways (both full-exposure prefixed and `find_tools` + `call_tool` on-demand modes), and stdio fallback from `~/.config/magpie/library.json` (plus Claude Code and Codex). If connecting through an HTTP gateway, make sure the gateway's `bce` args include `--no-webbrowser-enhance-prompt`.
-- **Kettu**: Default `Auto-detect` mode reads both Kettu's MCP library (`list_mcp_servers` / `read_mcp_server`) and Magpie (`~/.config/magpie/library.json`), launching stdio `bce` entries out of the box and appending `--no-webbrowser-enhance-prompt` automatically. Streamable HTTP gateways (including Magpie MCP Hub full-exposure and `find_tools` + `call_tool` on-demand modes) are supported via `Manual HTTP` mode (`network.custom` requires pasting the URL into plugin settings).
 
 ## EnsoCode
 
-The same enhance icon is also an [EnsoCode](https://github.com/J3n5en/EnsoCode) plugin in [`enso/`](enso/). It keeps the DeepSeek Harness interaction — the sparkle "B" icon, the conic-gradient ring, status colors, restore, and the zh/en copy — uses a 25px rounded-square button that matches Enso's native composer buttons, and calls Enso's plugin APIs instead of the DSH host RPC. It needs EnsoCode **0.2.13** or newer. The files in `enso/` are plain ESM, including `icon.png`, so installing from GitHub does not build this package. Enso 0.2.14 shows that icon in Settings.
+The [EnsoCode](https://github.com/J3n5en/EnsoCode) plugin lives in [`enso/`](enso/) (id `dsh.bce`, requires EnsoCode **0.2.13** or later). It keeps the sparkle "B" icon, conic-gradient ring, status colors, restore, and zh/en copy inside a 25px rounded-square button on `composer.right`, and ships as plain ESM (including `icon.png`) with zero build step.
 
 ### 1. Register the bce-tool MCP
 
-In **Settings → MCP**, add bce-tool and enable it. On Desktop, point `command` at an absolute `npx` — the GUI `PATH` usually omits nvm.
+In **Settings → MCP**, add `bce-tool` and enable it (on Desktop, use an absolute `npx` path):
 
 | Field | Value |
 | :--- | :--- |
 | Command | `npx` |
 | Args | `-y bce-tool --base-url https://your-bce-host --token *** --no-webbrowser-enhance-prompt` |
 
-`--no-webbrowser-enhance-prompt` is required. Without it, `enhance_prompt` waits on a local review page and times out. Add `--allow-non-git` when the folder is not a Git repository. The BCE URL and token stay in this MCP entry; the plugin never reads them.
-
-If more than one server exposes `enhance_prompt`, open the plugin settings (the gear on its row) and set **MCP server**. Leave it empty to prefer a server whose name contains `bce`, otherwise the first match.
+Add `--allow-non-git` when the folder is not a Git repository. If more than one server exposes `enhance_prompt`, open the plugin settings and set **MCP server** (or leave empty to prefer a server whose name contains `bce`).
 
 ### 2. Install and enable
 
-Settings → Plugins → Enso plugins → paste this link:
+Settings → Plugins → Enso plugins → paste:
 
 ```text
 https://github.com/linqiu919/dsh-bce/tree/main/enso
 ```
 
-A newly installed plugin stays off until you enable it. From a shell:
+Or from a shell:
 
 ```sh
 enso-server plugin install https://github.com/linqiu919/dsh-bce/tree/main/enso
 enso-server plugin enable dsh.bce
 ```
 
-The id is `dsh.bce`. Enso requires a dotted reverse-DNS id (`^[a-z][a-z0-9]*(\.[a-z0-9]+)+$`), so the bare name `dshbce` is rejected. Enso's update check compares the manifest `version` and does not install on its own.
+### Key differences from DeepSeek Harness
 
-### 3. Use it
-
-Open a project, type a non-empty draft, and click the enhance icon at the end of the composer toolbar. **Restore original** puts back the first draft of this enhancement chain. Another click, without editing in between, keeps that same original.
-
-### Differences from the DeepSeek Harness build
-
-| | DeepSeek Harness | EnsoCode |
-| :--- | :--- | :--- |
-| Slot | `conversation.input.left` | `composer.right`, after the toolbar and its "…" menu, so it stays the last icon whatever the toolbar layout |
-| Workspace | Session cwd and the workspace registry | The session's `projectRoot`. A session with no local project shows **Open a workspace first.** |
-| Draft write | `setDraft` (outside the undo stack) | `replaceDraft`, checked against the generation and rev read before the call. If the draft changed, or it contains file or session references, it is left as it is. |
-| Index and enhance budget | Indexing follows MCP `toolCallTimeoutMs`; the rewrite is aborted at 90s | One 90s cap for the whole click (`timeoutMs: 90000`). The plugin reports the timeout 1.5s early so the message stays specific. `mcp.call` still has no abort handle, so the in-flight tool is cancelled when that 90s host budget fires. |
-| Drafts with references, or over 32KB | `setDraft` writes the text | `readDraft` returns plain text only, plus `hasReferences`. There is no segment, patch, or partial-edit API, and `replaceDraft` refuses drafts that contain file or session references. `setText` would drop the chips. The plugin then leaves the draft alone and offers **Copy enhanced text** (host clipboard, 1MB). |
-| Language | Profile locale (zh / en) | `enso.locale` when the host exposes one. Enso 0.2.13 does not, so the button uses the page language, then the browser language. |
-| Install | `dsh plugin add` | The GitHub directory link above. Install and enable are separate steps. |
-
-Cmd/Ctrl+Z still does not undo a replaced draft. Use **Restore original**.
+- **Slot**: `composer.right`, placed after the toolbar and its "…" menu.
+- **Timeout**: Indexing and rewriting share one 90 s host budget (`timeoutMs: 90000`).
+- **References / >32 KB drafts**: When a draft contains file or session references, `replaceDraft` refuses to overwrite chips, so the plugin leaves the draft intact and offers **Copy enhanced text**.
+- **Undo**: Cmd/Ctrl+Z does not undo a replaced draft; use **Restore original**.
 
 ## Paseo
 
-The same enhance icon is also a [Paseo](https://paseo.sh) plugin in [`paseo/`](paseo/). It puts the sparkle "B" icon in the composer toolbar of a running agent, with the busy ring, status text, restore, and zh/en copy. It needs Paseo **0.17.4** or newer on the daemon and the app.
+The [Paseo](https://paseo.sh) plugin lives in [`paseo/`](paseo/) (id `dsh-bce`, requires Paseo **0.17.4** or later on daemon and app). It adds the sparkle "B" icon to the composer toolbar (`addComposerItem`) with the busy ring, status text, restore, and zh/en copy.
 
-Paseo plugins cannot call MCP servers that Claude Code or Codex own, so the plugin starts its own bce-tool on the daemon: one process for every agent and window, started in the background once you begin typing a draft and stopped after 10 idle minutes. Paseo startup is not affected. It reuses your existing bce entry, so it stores no token.
+Because Paseo plugins cannot call MCP servers owned by Claude Code or Codex, the plugin starts a single shared `bce-tool` child process on the daemon (warmed up when you start typing, stopped after 10 idle minutes) by reusing your existing stdio `bce` entry from Claude Code (`~/.claude.json`), Codex (`~/.codex/config.toml`), or Magpie (`~/.config/magpie/library.json`), appending `--no-webbrowser-enhance-prompt` automatically.
 
-### 1. Register the bce-tool MCP
+### Install
 
-Keep a stdio `bce` entry in Claude Code (`~/.claude.json`), Codex (`~/.codex/config.toml`), or Magpie (`~/.config/magpie/library.json`), as in [Installation](#installation). The plugin picks the entry whose name contains `bce` (Claude Code, then Codex, then Magpie) and adds `--no-webbrowser-enhance-prompt` itself. You can also set an entry name, or a full command line, in the plugin settings.
-
-### 2. Install
-
-Turn on **Settings → Plugins → Enable plugins** once, then install it from the [Paseo plugin registry](https://paseo.sh/plugins) (search "BCE Prompt Enhance" in the app, or run):
+Enable **Settings → Plugins → Enable plugins**, then install from the [Paseo plugin registry](https://paseo.sh/plugins) (search "BCE Prompt Enhance" in the app, or run):
 
 ```bash
 paseo plugin add linqiu919/dsh-bce
 ```
 
-The registry pins a reviewed commit, so it can lag behind `main`. To track `main` directly, install from GitHub:
+To track `main` directly or install from a local clone:
 
 ```bash
 paseo plugin add github:linqiu919/dsh-bce:paseo
-```
-
-From a local clone:
-
-```bash
+# or local clone
 paseo plugin install /absolute/path/to/dsh-bce/paseo
-paseo plugin reload dsh-bce   # after editing the source
+paseo plugin reload dsh-bce
 ```
 
-The id is `dsh-bce`. `paseo plugin ls` should show it as `running`; `paseo plugin logs dsh-bce` shows bce-tool start errors with secrets masked.
-
-### 3. Use it
-
-Open an agent that already has a message, type a draft, and click the enhance icon in the composer toolbar. **Settings → Plugins → BCE Prompt Enhance (cog) → Check** shows the exact command the plugin starts.
-
-### Differences from the DeepSeek Harness build
-
-| | DeepSeek Harness | Paseo |
-| :--- | :--- | :--- |
-| Slot | `conversation.input.left` | `addComposerItem` in the composer toolbar. Paseo decides the position and moves it to the overflow menu on phones and narrow windows. |
-| MCP | The host's `ctx.tools.execute` | Its own bce-tool child process over stdio, started from your Claude Code / Codex / Magpie entry or the command in settings |
-| Workspace | Session cwd and the workspace registry | Paseo's composer API does not name its agent, so the plugin matches the draft against each running agent's composer and reads that agent's cwd. The draft composer of a new agent and the New workspace screen show a hint instead. |
-| Busy ring | CSS conic gradient | React Native animation with the same colors |
-| Install | `dsh plugin add` | `paseo plugin add` from GitHub or a local path |
+Open an agent that already has a message, type a draft, and click the enhance icon. Use **Settings → Plugins → BCE Prompt Enhance (cog) → Check** to inspect the resolved command.
 
 ## PI-Desktop
 
-A zero-dependency [PI-Desktop](https://github.com/vastsa/PI-Desktop) plugin lives in [`pi-desktop/`](pi-desktop/) (id `dsh.bce`, requires PI-Desktop **0.25.0-beta.2** or later). It integrates through PI-Desktop's native `composerTransforms` contract (`composer.transform` permission only), so PI-Desktop handles one-click async replacement, inline `@` file reference preservation, stale-draft guarding, and one-step undo natively.
+The zero-dependency [PI-Desktop](https://github.com/vastsa/PI-Desktop) plugin lives in [`pi-desktop/`](pi-desktop/) (id `dsh.bce`, requires PI-Desktop **0.25.0-beta.2** or later). It integrates through PI-Desktop's native `composerTransforms` contract (`composer.transform` permission only), letting PI-Desktop handle one-click async replacement, inline `@` file reference preservation, stale-draft guarding, and one-step undo natively.
 
-### 1. MCP discovery order
-
-PI-Desktop plugins cannot invoke host-managed user MCP servers through a host API, so the plugin reuses your existing MCP configs (both `stdio` and Streamable `http`) in this priority order:
+### MCP discovery order
 
 1. **Plugin settings custom command** (`command`) — stdio `bce-tool`
 2. **PI-Desktop user MCP servers** (`<project>/.agents/servers/*.json`, then `~/.agents/servers/*.json`) — direct `bce` entries first, then MCP Hub HTTP gateways such as Magpie
-3. **Claude Code / Codex / Magpie** (`~/.claude.json`, `~/.codex/config.toml`, `~/.config/magpie/library.json`) — direct `bce` entries first, then MCP Hub HTTP gateways as fallback
+3. **Claude Code / Codex / Magpie** (`~/.claude.json`, `~/.codex/config.toml`, `~/.config/magpie/library.json`) — direct `bce` entries first, then HTTP gateways as fallback
 
-For stdio `bce-tool` entries, `--no-webbrowser-enhance-prompt` is appended automatically. For Streamable HTTP gateways (including Magpie MCP Hub in full-exposure or on-demand `find_tools` + `call_tool` mode), make sure `bce` on the gateway has `--no-webbrowser-enhance-prompt` configured.
+### Install
 
-### 2. Install and test
-
-In PI-Desktop, go to **Extensions → Plugins → Import** and select either the local `pi-desktop/` folder or a store-only `.piplug` package, then grant the `composer.transform` permission.
-
-Run **BCE: Check detected MCP server** from the command palette to verify which MCP source and redacted command/URL the plugin resolved. Click the **Enhance prompt with BCE** button next to the send button to index and replace the draft in one click, and use the undo button to revert.
+Install `dsh.bce` from the [PI-Desktop Plugin Market](https://plugins.aiuo.net/plugins/dsh.bce), or go to **Extensions → Plugins → Import** and select the local `pi-desktop/` directory (or a `.piplug` bundle) and grant `composer.transform`. Run **BCE: Check detected MCP server** from the command palette to verify the resolved MCP source.
 
 ## Kettu
 
-A QuickJS-sandboxed [Kettu](https://github.com/KettuAI/Kettu) plugin lives in [`kettu/`](kettu/) (id `dsh-bce`, requires Kettu **0.1.109** or later). It integrates natively through Kettu's `slots` and `views` APIs:
+The QuickJS-sandboxed [Kettu](https://github.com/KettuAI/Kettu) plugin lives in [`kettu/`](kettu/) (id `dsh-bce`, requires Kettu **0.1.109** or later). It integrates natively through Kettu's `slots` and `views` APIs:
 
-- **Composer enhance button (`composer.action`)**: Adds the sparkle "B" icon directly in Kettu's composer (desktop and web), runs `search_context` → `enhance_prompt`, and replaces the draft in place with native undo (`Cmd+Z` / `Ctrl+Z`) and stale-draft protection.
-- **Restore & live progress**: Adds **Restore original draft** in the composer `+` menu (`menu.item`) and a per-session staged progress bar below the composer (`statusbar.item`: connecting → indexing → rewriting → done).
-- **Auto-detect (Stdio first) + manual fallback**: Automatically scans Kettu's MCP library (`list_mcp_servers` / `read_mcp_server`) and Magpie (`~/.config/magpie/library.json`). Local stdio `bce` / Magpie entries work out of the box; if Kettu's sandbox masks a stdio secret or blocks an unentered local HTTP URL (`network.custom`), the plugin page and side panel show the detected command/URL for one-click copy into **Manual Stdio** or **Manual HTTP**.
-- **Status card & side panel**: Shows live auto-detect status right on the plugin settings page (`status` view) and provides connection testing, quick page enhancement, and recent enhancement history (up to 20 entries) in the session side panel (`bce` view).
+- **Composer enhance button (`composer.action`)**: Adds the sparkle "B" icon in Kettu's composer (desktop and web), runs `search_context` → `enhance_prompt`, and replaces the draft in place with native undo (`Cmd+Z` / `Ctrl+Z`) and stale-draft protection.
+- **Restore & live progress**: Adds **Restore original draft** in the composer `+` menu (`menu.item`) and staged live progress (connecting → indexing → rewriting → done) via `statusbar.item` in existing sessions or in-place `ui.toast` in New sessions.
+- **Auto-detect (Stdio first) + manual fallback**: Automatically scans Kettu's MCP library (`list_mcp_servers` / `read_mcp_server`) and Magpie (`~/.config/magpie/library.json`). Local stdio `bce` / Magpie entries work out of the box; if Kettu masks a stdio secret or blocks an unentered local HTTP URL (`network.custom`), the settings page and side panel show the detected command/URL for one-click copy into **Manual Stdio** or **Manual HTTP**.
+- **Status card & side panel**: Shows live auto-detect status on the plugin settings page (`status` view) and provides connection testing, quick page enhancement, and recent enhancement history (up to 20 entries) in the session side panel (`bce` view).
 
-### Install in Kettu
+### Install
 
-- **Kettu Marketplace**: Search **BCE** in Kettu Marketplace once published, or add from GitHub via **Marketplace → Publish / Add plugin** using `https://github.com/linqiu919/dsh-bce/tree/main/kettu`.
+- **Kettu Marketplace**: Search **BCE** in Kettu Marketplace once approved, or add from GitHub via **Marketplace → Installed → Plugins → Add plugin** using `https://github.com/linqiu919/dsh-bce/tree/main/kettu`.
 - **Local folder**: Open **Marketplace → Installed → Plugins → Add plugin** and select the local `kettu/` directory.
 
-## Usage
+## Repository layout
 
-1. Open a workspace.
-2. Type a non-empty prompt in the composer.
-3. Click the enhance icon. The status reads **Enhancing prompt…**
-4. When it finishes, the draft is replaced. Click **Restore original** to go back.
+```text
+.
+├── dsh/          # DeepSeek Harness plugin (npm package: dsh-bce)
+├── enso/         # EnsoCode plugin (plain ESM, id: dsh.bce)
+├── paseo/        # Paseo plugin (Daemon + React Native, id: dsh-bce)
+├── pi-desktop/   # PI-Desktop plugin (zero-dep ESM, id: dsh.bce)
+├── kettu/        # Kettu plugin (QuickJS single-file, id: dsh-bce)
+├── docs/         # Banner and demo GIF/MP4 assets
+└── test/         # Cross-platform manifest & EnsoCode unit tests
+```
+
+Run workspace commands from the repository root:
+
+```sh
+pnpm install
+pnpm build       # build dsh/
+pnpm typecheck   # typecheck dsh/
+pnpm test        # run EnsoCode & manifest checks
+```
 
 ## FAQ
 
 | Symptom | Cause | Resolution |
 | :--- | :--- | :--- |
-| BCE MCP was not found | `enhance_prompt` is not loaded in this profile (or not exposed via MCP Hub) | Add the MCP entry above with `--no-webbrowser-enhance-prompt`, then restart. Configure web and Desktop separately. If using Magpie MCP Hub, enable `bce` for `dsh` in Magpie. |
-| Open a workspace first | The session has no workspace root | Select a workspace and retry. |
-| Enhancement is slow | Latency is tied directly to the enhancement model configured in the BCE engine: `enhance_prompt` is generated by that model, so duration depends on its inference speed, output length, and upstream load | Switch to a faster enhancement model in the BCE engine, or check the model service load. The plugin only calls the tool and writes back the result; it does not affect generation time. |
-| Enhancement timed out (90 s) | Review page blocking, or a slow BCE enhancement model | Make sure `--no-webbrowser-enhance-prompt` is set; if it still times out, switch to a faster enhancement model in the BCE engine. Indexing is governed by `toolCallTimeoutMs`, not the 90 s cap. |
-| Not a Git repository | bce-tool default | Add `--allow-non-git`. |
-| Project too large to index | bce-tool size limit | Narrow the tree with `.gitignore` / `.bceignore`. |
-| No response after an update | Stale process | Quit completely and reopen. |
-| Cmd/Ctrl+Z does not revert | `setDraft` is outside the composer undo stack | Use **Restore original**. |
-| Markdown is not rendered in the composer | The composer is a plain-text draft with file-reference chips | Keep enhancer output as plain text. |
-
-**Why doesn't the UI call BCE directly?** The BCE service has no CORS layer, and the token must stay on the host. The enhance icon calls the host RPC, which executes the configured MCP tools.
+| BCE MCP was not found | `enhance_prompt` is not configured or not exposed via MCP Hub | Add the `bce-tool` MCP entry with `--no-webbrowser-enhance-prompt` and restart. If using Magpie MCP Hub, verify `bce` is enabled. |
+| Open a workspace first | The session has no bound workspace root | Select a workspace and retry. |
+| Enhancement is slow | Latency is tied directly to the enhancement model configured in the BCE engine (`enhance_prompt` duration depends on model speed, output length, and upstream load) | Switch to a faster enhancement model in the BCE engine, or check model service load. |
+| Enhancement timed out (90 s) | Local review page blocking, or a slow BCE enhancement model | Ensure `--no-webbrowser-enhance-prompt` is set; if it still times out, switch to a faster enhancement model in the BCE engine. |
+| Not a Git repository | `bce-tool` default | Add `--allow-non-git`. |
+| Project too large to index | `bce-tool` size limit | Narrow the tree with `.gitignore` / `.bceignore`. |
+| No response after an update (DSH) | Stale host/client process | Quit completely and reopen. |
+| Cmd/Ctrl+Z does not revert (DSH / EnsoCode) | Programmatic draft write is outside the undo stack | Use **Restore original**. |
+| Markdown is not rendered in the composer | Composer drafts are plain text with file-reference chips | Keep enhancer output as plain text. |
 
 ## License
 
