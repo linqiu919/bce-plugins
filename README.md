@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Better Context Engine Plugins" width="240" />
+<img src="docs/banner.png" alt="Better Context Engine Plugins: BCE Prompt Enhance across DeepSeek Harness, EnsoCode, Paseo, PI-Desktop, and Kettu" width="100%" />
 
 # BCE Plugins
 

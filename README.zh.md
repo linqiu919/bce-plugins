@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="Better Context Engine Plugins" width="240" />
+<img src="docs/banner.zh.png" alt="Better Context Engine Plugins：BCE 一键提示增强，支持 DeepSeek Harness、EnsoCode、Paseo、PI-Desktop 与 Kettu" width="100%" />
 
 # BCE Plugins
 
