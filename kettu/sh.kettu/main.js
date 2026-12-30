@@ -3111,30 +3111,23 @@ kettu.on('slot.run', async ({ slot, id, text = '', cut, locale, session, project
 
   const sessionId = typeof session?.id === 'string' && session.id.length > 0 ? session.id : undefined
   const onStage = (/** @type {'connect' | 'index' | 'enhance'} */ stage) => {
-    if (stage === 'connect') {
+    const stageMap = {
+      connect: { value: t('stageConnecting'), icon: 'sparkles', progress: 15 },
+      index: { value: t('stageIndexing'), icon: 'search', progress: 40 },
+      enhance: { value: t('stageRewriting'), icon: 'sparkles', progress: 75 },
+    }
+    const meta = stageMap[stage]
+    if (sessionId) {
       setSessionProgress(sessionId, {
         text: t('stageEnhancing'),
-        value: t('stageConnecting'),
+        value: meta.value,
         tone: 'info',
-        icon: 'sparkles',
-        progress: 15,
+        icon: meta.icon,
+        progress: meta.progress,
       })
-    } else if (stage === 'index') {
-      setSessionProgress(sessionId, {
-        text: t('stageEnhancing'),
-        value: t('stageIndexing'),
-        tone: 'info',
-        icon: 'search',
-        progress: 40,
-      })
-    } else if (stage === 'enhance') {
-      setSessionProgress(sessionId, {
-        text: t('stageEnhancing'),
-        value: t('stageRewriting'),
-        tone: 'info',
-        icon: 'sparkles',
-        progress: 75,
-      })
+    } else {
+      // New session has no StatusSlot (statusbar.item) in Kettu; fall back to in-place toast updates.
+      void kettu.call('ui.toast', `${t('stageEnhancing')} · ${meta.value}`, 'info').catch(() => {})
     }
   }
 
