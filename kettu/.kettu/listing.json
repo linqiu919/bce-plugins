@@ -5,6 +5,11 @@
   "category": "productivity",
   "tags": ["bce", "prompt", "enhance", "mcp", "context"],
   "icon": "assets/icon.png",
+  "screenshots": [
+    ".kettu/screenshots/01-enhanced.png",
+    ".kettu/screenshots/02-enhancing.png",
+    ".kettu/screenshots/03-composer.png"
+  ],
   "homepage": "https://github.com/linqiu919/dsh-bce/tree/main/kettu",
   "license": "MIT",
   "locales": {
