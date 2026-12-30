@@ -44,6 +44,11 @@ All five use the same bce-tool MCP (`search_context` + `enhance_prompt`).
   <img src="docs/demo-enso.gif" alt="EnsoCode: the same enhance icon in the composer rewrites the draft with code context" width="100%" />
   <br />
   <sub>EnsoCode · 2× speed · <a href="docs/demo-enso.mp4">Download MP4</a></sub>
+  <br />
+  <br />
+  <img src="docs/demo-kettu.gif" alt="Kettu: click the BCE icon in the composer, watch staged progress, and replace the draft with codebase context" width="100%" />
+  <br />
+  <sub>Kettu · 2× speed · <a href="docs/demo-kettu.mp4">Download MP4</a></sub>
 </div>
 
 ## Features

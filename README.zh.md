@@ -44,6 +44,11 @@
   <img src="docs/demo-enso.gif" alt="EnsoCode：输入框里同款增强图标，结合代码上下文改写草稿" width="100%" />
   <br />
   <sub>EnsoCode · 2 倍速播放 · <a href="docs/demo-enso.mp4">下载 MP4</a></sub>
+  <br />
+  <br />
+  <img src="docs/demo-kettu.gif" alt="Kettu：点击输入框 BCE 图标，实时展示分阶段进度条并结合代码上下文原地替换草稿" width="100%" />
+  <br />
+  <sub>Kettu · 2 倍速播放 · <a href="docs/demo-kettu.mp4">下载 MP4</a></sub>
 </div>
 
 ## 功能
