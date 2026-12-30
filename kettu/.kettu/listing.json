@@ -1,0 +1,26 @@
+{
+  "language": "en",
+  "name": "BCE",
+  "description": "Enhance prompts with BCE codebase context",
+  "category": "productivity",
+  "tags": ["bce", "prompt", "enhance", "mcp", "context"],
+  "icon": "assets/icon.png",
+  "homepage": "https://github.com/linqiu919/dsh-bce/tree/main/kettu",
+  "license": "MIT",
+  "locales": {
+    "zh-CN": {
+      "name": "BCE",
+      "description": "用 BCE 代码库上下文增强输入框提示词"
+    }
+  },
+  "examples": {
+    "en": [
+      "Click the BCE icon in the composer to enhance a rough draft with repository context",
+      "Open BCE Prompt Enhance to test the MCP connection or copy a recent enhanced prompt"
+    ],
+    "zh-CN": [
+      "点击输入框里的 BCE 图标，结合代码库上下文一键增强提示词",
+      "打开「BCE 提示词增强」面板测试 MCP 连接或查看最近增强历史"
+    ]
+  }
+}
