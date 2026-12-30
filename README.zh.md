@@ -25,13 +25,13 @@
 
 ## 支持的平台
 
-| 平台 | 目录 | 插件 ID / 包名 | 最低版本 | 安装方式 |
-| :--- | :--- | :--- | :--- | :--- |
-| **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** | [`dsh/`](dsh/) | `dsh-bce`（npm） | DSH `0.1.1-rc.2` – `0.3.0-rc.1` | `dsh plugin --profile web add dsh-bce` |
-| **[EnsoCode](https://github.com/J3n5en/EnsoCode)** | [`enso/`](enso/) | `dsh.bce` | Enso `>=0.2.13` | EnsoCode 插件市场 / GitHub [`enso/`](enso/) |
-| **[Paseo](https://paseo.sh)** | [`paseo/`](paseo/) | `dsh-bce` | Paseo `>=0.17.4` | [Paseo 插件市场](https://paseo.sh/plugins)（`paseo plugin add linqiu919/dsh-bce`） |
-| **[PI-Desktop](https://github.com/vastsa/PI-Desktop)** | [`pi-desktop/`](pi-desktop/) | `dsh.bce` | PI-Desktop `>=0.25.0-beta.2` | [PI-Desktop 官方市场](https://plugins.aiuo.net/plugins/dsh.bce) / 本地 [`pi-desktop/`](pi-desktop/) |
-| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | Kettu `>=0.1.109` | Kettu 市场 / GitHub [`kettu/`](kettu/) |
+| 平台 | 目录 | 插件 ID / 包名 | 插件版本 | 最低宿主版本 | 安装方式 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** | [`dsh/`](dsh/) | `dsh-bce`（npm） | `0.1.5` | `>=0.1.1-rc.2` | `dsh plugin --profile web add dsh-bce` |
+| **[EnsoCode](https://github.com/J3n5en/EnsoCode)** | [`enso/`](enso/) | `dsh.bce` | `0.1.7` | `>=0.2.13` | EnsoCode 插件市场 / GitHub [`enso/`](enso/) |
+| **[Paseo](https://paseo.sh)** | [`paseo/`](paseo/) | `dsh-bce` | `0.1.1` | `>=0.17.4` | [Paseo 插件市场](https://paseo.sh/plugins)（`paseo plugin add linqiu919/dsh-bce`） |
+| **[PI-Desktop](https://github.com/vastsa/PI-Desktop)** | [`pi-desktop/`](pi-desktop/) | `dsh.bce` | `0.1.0` | `>=0.25.0-beta.2` | [PI-Desktop 官方市场](https://plugins.aiuo.net/plugins/dsh.bce) / 本地 [`pi-desktop/`](pi-desktop/) |
+| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | `0.1.0` | `>=0.1.109` | Kettu 市场 / GitHub [`kettu/`](kettu/) |
 
 五个平台调用同一个 `bce-tool` MCP（`search_context` + `enhance_prompt`）。每个平台目录均保持独立自包含，便于支持 GitHub 目录安装的客户端直接零构建安装。
 
@@ -109,7 +109,7 @@ DeepSeek Harness 插件位于 [`dsh/`](dsh/) 目录（npm 包名 `dsh-bce`，web
 | 组件 | 约束 |
 | :--- | :--- |
 | Node.js | `^22.19` 或 `>=24` |
-| DeepSeek Harness | `0.1.1-rc.2` – `0.3.0-rc.1`，web CLI 或官方 Desktop |
+| DeepSeek Harness | `>=0.1.1-rc.2`，web CLI 或官方 Desktop |
 | BCE | 可访问的 HTTP API 与有效 Token |
 | bce-tool MCP | 与插件位于同一 profile，并带 `--no-webbrowser-enhance-prompt` |
 | 工作区 | Git 仓库；非 Git 目录需 MCP 启用 `--allow-non-git` |

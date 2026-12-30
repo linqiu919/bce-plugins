@@ -25,13 +25,13 @@ This repository (originally `dsh-bce`) collects native composer prompt-enhanceme
 
 ## Supported platforms
 
-| Platform | Directory | ID / Package | Version | Install |
-| :--- | :--- | :--- | :--- | :--- |
-| **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** | [`dsh/`](dsh/) | `dsh-bce` (npm) | DSH `0.1.1-rc.2` – `0.3.0-rc.1` | `dsh plugin --profile web add dsh-bce` |
-| **[EnsoCode](https://github.com/J3n5en/EnsoCode)** | [`enso/`](enso/) | `dsh.bce` | Enso `>=0.2.13` | EnsoCode Plugin Market / GitHub [`enso/`](enso/) |
-| **[Paseo](https://paseo.sh)** | [`paseo/`](paseo/) | `dsh-bce` | Paseo `>=0.17.4` | [Paseo Registry](https://paseo.sh/plugins) (`paseo plugin add linqiu919/dsh-bce`) |
-| **[PI-Desktop](https://github.com/vastsa/PI-Desktop)** | [`pi-desktop/`](pi-desktop/) | `dsh.bce` | PI-Desktop `>=0.25.0-beta.2` | [PI-Desktop Market](https://plugins.aiuo.net/plugins/dsh.bce) / local [`pi-desktop/`](pi-desktop/) |
-| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | Kettu `>=0.1.109` | Kettu Marketplace / GitHub [`kettu/`](kettu/) |
+| Platform | Directory | ID / Package | Plugin | Min Host | Install |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** | [`dsh/`](dsh/) | `dsh-bce` (npm) | `0.1.5` | `>=0.1.1-rc.2` | `dsh plugin --profile web add dsh-bce` |
+| **[EnsoCode](https://github.com/J3n5en/EnsoCode)** | [`enso/`](enso/) | `dsh.bce` | `0.1.7` | `>=0.2.13` | EnsoCode Plugin Market / GitHub [`enso/`](enso/) |
+| **[Paseo](https://paseo.sh)** | [`paseo/`](paseo/) | `dsh-bce` | `0.1.1` | `>=0.17.4` | [Paseo Registry](https://paseo.sh/plugins) (`paseo plugin add linqiu919/dsh-bce`) |
+| **[PI-Desktop](https://github.com/vastsa/PI-Desktop)** | [`pi-desktop/`](pi-desktop/) | `dsh.bce` | `0.1.0` | `>=0.25.0-beta.2` | [PI-Desktop Market](https://plugins.aiuo.net/plugins/dsh.bce) / local [`pi-desktop/`](pi-desktop/) |
+| **[Kettu](https://github.com/KettuAI/Kettu)** | [`kettu/`](kettu/) | `dsh-bce` | `0.1.0` | `>=0.1.109` | Kettu Marketplace / GitHub [`kettu/`](kettu/) |
 
 All five call the same `bce-tool` MCP (`search_context` + `enhance_prompt`). Each directory is self-contained so GitHub-based clients can install directly from their subdirectory without a root build step.
 
@@ -109,7 +109,7 @@ The DeepSeek Harness plugin lives in [`dsh/`](dsh/) (published on npm as `dsh-bc
 | Component | Constraint |
 | :--- | :--- |
 | Node.js | `^22.19` or `>=24` |
-| DeepSeek Harness | `0.1.1-rc.2` – `0.3.0-rc.1`, web CLI or official Desktop |
+| DeepSeek Harness | `>=0.1.1-rc.2`, web CLI or official Desktop |
 | BCE | Reachable HTTP API and a valid token |
 | bce-tool MCP | Same profile as the plugin, with `--no-webbrowser-enhance-prompt` |
 | Workspace | Git repository, unless the MCP is started with `--allow-non-git` |
