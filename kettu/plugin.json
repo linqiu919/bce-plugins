@@ -1,0 +1,271 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dsh-bce",
+  "version": "0.1.0",
+  "description": "Enhance prompts with BCE codebase context",
+  "author": {
+    "name": "linqiu",
+    "url": "https://github.com/linqiu919"
+  },
+  "homepage": "https://github.com/linqiu919/dsh-bce/tree/main/kettu",
+  "repository": "https://github.com/linqiu919/dsh-bce",
+  "license": "MIT",
+  "keywords": ["bce", "prompt", "enhance", "composer", "mcp"],
+  "extensions": {
+    "sh.kettu": {
+      "format": 1,
+      "category": "productivity",
+      "kettu": ">=0.1.109 || 0.0.0",
+      "title": {
+        "en": "BCE",
+        "zh-CN": "BCE"
+      },
+      "description": {
+        "en": "Enhance prompts with BCE codebase context",
+        "zh-CN": "用 BCE 代码库上下文增强输入框提示词"
+      },
+      "tags": ["bce", "prompt", "enhance", "mcp", "context"],
+      "script": "./sh.kettu/main.js",
+      "api": 1,
+      "permissions": [
+        "sessions.summary",
+        "workspace.read",
+        "projects.paths",
+        "extensions.register",
+        "files.read",
+        "files.anywhere",
+        "network.custom",
+        "process.run"
+      ],
+      "settings": [
+        {
+          "key": "transport",
+          "type": "select",
+          "default": "auto",
+          "title": {
+            "en": "Connection mode",
+            "zh-CN": "连接模式"
+          },
+          "description": {
+            "en": "Auto-detects BCE from Kettu’s MCP library or Magpie (~/.config/magpie/library.json), preferring Stdio; or override manually.",
+            "zh-CN": "默认自动识别 Kettu MCP 库或 Magpie（~/.config/magpie/library.json）中的 BCE（优先 Stdio），识别不到或受限时可切为手动配置。"
+          },
+          "options": [
+            {
+              "value": "auto",
+              "title": {
+                "en": "Auto-detect (Kettu MCP & Magpie, Stdio first)",
+                "zh-CN": "自动识别（Kettu MCP / Magpie，优先 Stdio）"
+              }
+            },
+            {
+              "value": "stdio",
+              "title": {
+                "en": "Manual Stdio command (bce-tool or Magpie CLI)",
+                "zh-CN": "手动 Stdio 命令（bce-tool 或 Magpie CLI）"
+              }
+            },
+            {
+              "value": "http",
+              "title": {
+                "en": "Manual HTTP / Streamable HTTP (BCE or Magpie)",
+                "zh-CN": "手动 HTTP / Streamable HTTP（BCE 或 Magpie）"
+              }
+            }
+          ]
+        },
+        {
+          "key": "stdioCommand",
+          "type": "string",
+          "default": "",
+          "title": {
+            "en": "MCP stdio command",
+            "zh-CN": "MCP stdio 启动命令"
+          },
+          "description": {
+            "en": "Command line for bce-tool or Magpie CLI, e.g. magpie mcp or bce-tool --base-url ...",
+            "zh-CN": "bce-tool 或 Magpie 的 stdio 启动命令，例如 magpie mcp 或 bce-tool --base-url ..."
+          },
+          "showWhen": { "key": "transport", "is": "stdio" }
+        },
+        {
+          "key": "stdioEnvKey",
+          "type": "string",
+          "default": "BCE_API_KEY",
+          "title": {
+            "en": "Secret env var name (optional)",
+            "zh-CN": "密钥环境变量名（可选）"
+          },
+          "description": {
+            "en": "Environment variable used to pass the secret below into the stdio process.",
+            "zh-CN": "将下方密钥注入子进程时使用的环境变量名（未填密钥时不注入）。"
+          },
+          "showWhen": { "key": "transport", "is": "stdio" }
+        },
+        {
+          "key": "stdioSecret",
+          "type": "secret",
+          "title": {
+            "en": "Process secret (optional)",
+            "zh-CN": "子进程密钥（可选）"
+          },
+          "description": {
+            "en": "Optional token or API key injected via the env var above. Stored in the system keychain.",
+            "zh-CN": "可选，通过上方环境变量传入子进程的密钥，保存在系统钥匙串中。"
+          },
+          "showWhen": { "key": "transport", "is": "stdio" }
+        },
+        {
+          "key": "httpUrl",
+          "type": "url",
+          "title": {
+            "en": "MCP endpoint URL",
+            "zh-CN": "MCP 服务地址"
+          },
+          "description": {
+            "en": "Streamable HTTP URL for BCE or Magpie MCP Hub, e.g. http://127.0.0.1:8787/mcp.",
+            "zh-CN": "BCE 或 Magpie MCP 网关的 Streamable HTTP 地址，例如 http://127.0.0.1:8787/mcp。"
+          },
+          "showWhen": { "key": "transport", "is": "http" }
+        },
+        {
+          "key": "httpToken",
+          "type": "secret",
+          "title": {
+            "en": "Bearer token (optional)",
+            "zh-CN": "Bearer Token（可选）"
+          },
+          "description": {
+            "en": "Sent in the authorization header when required. Stored in the system keychain.",
+            "zh-CN": "服务端需要鉴权时随请求头发送，保存在系统钥匙串中。"
+          },
+          "showWhen": { "key": "transport", "is": "http" }
+        },
+        {
+          "key": "httpHeaderName",
+          "type": "string",
+          "default": "",
+          "title": {
+            "en": "Custom auth header (optional)",
+            "zh-CN": "自定义认证请求头（可选）"
+          },
+          "description": {
+            "en": "Leave blank to use Authorization: Bearer <token>; set a header name to send the token directly.",
+            "zh-CN": "留空默认发送 Authorization: Bearer <token>；填写请求头名称则直接发送密钥值。"
+          },
+          "showWhen": { "key": "transport", "is": "http" }
+        },
+        {
+          "key": "serverHint",
+          "type": "string",
+          "default": "",
+          "title": {
+            "en": "Server name / prefix filter (optional)",
+            "zh-CN": "服务名 / 前缀过滤（可选）"
+          },
+          "description": {
+            "en": "Preferred Kettu MCP server name or MCP Hub prefix. Leave blank to auto-detect BCE / Magpie.",
+            "zh-CN": "优先匹配的 Kettu MCP 服务名或网关前缀，留空自动识别 BCE / Magpie。"
+          }
+        }
+      ],
+      "slots": [
+        {
+          "slot": "composer.action",
+          "id": "enhance",
+          "title": {
+            "en": "Enhance prompt",
+            "zh-CN": "增强提示词"
+          },
+          "description": {
+            "en": "Indexes the workspace with BCE and replaces the draft. Undo restores it.",
+            "zh-CN": "通过 BCE 索引当前项目并改写草稿，撤销即可恢复原稿。"
+          },
+          "icon": "./sh.kettu/bce.svg"
+        },
+        {
+          "slot": "menu.item",
+          "id": "restore",
+          "title": {
+            "en": "Restore original draft",
+            "zh-CN": "还原增强前原稿"
+          },
+          "description": {
+            "en": "Restores the draft saved before the last BCE enhancement.",
+            "zh-CN": "将输入框恢复为上次 BCE 增强前的原始草稿。"
+          },
+          "icon": "reload",
+          "when": {
+            "in": ["composer"]
+          }
+        },
+        {
+          "slot": "statusbar.item",
+          "id": "enhance-progress",
+          "title": {
+            "en": "BCE enhance status",
+            "zh-CN": "BCE 增强状态"
+          },
+          "description": {
+            "en": "Shows live indexing and rewriting progress while BCE enhances a draft.",
+            "zh-CN": "在 BCE 增强提示词期间显示代码库索引与改写进度。"
+          },
+          "icon": "sparkles"
+        }
+      ],
+      "views": [
+        {
+          "id": "status",
+          "kind": "page",
+          "title": {
+            "en": "Auto-detect & connection",
+            "zh-CN": "自动识别与连接状态"
+          },
+          "description": {
+            "en": "Shows whether BCE MCP was auto-detected and lets you test the connection.",
+            "zh-CN": "显示是否已自动识别到 BCE MCP，并支持一键测试连接。"
+          },
+          "icon": "sparkles",
+          "page": true
+        },
+        {
+          "id": "bce",
+          "kind": "page",
+          "title": {
+            "en": "BCE Prompt Enhance",
+            "zh-CN": "BCE 提示词增强"
+          },
+          "description": {
+            "en": "Test the BCE MCP connection and browse recent prompt enhancements.",
+            "zh-CN": "测试 BCE MCP 连接并查看最近的提示词增强历史。"
+          },
+          "icon": "sparkles",
+          "pane": true
+        },
+        {
+          "id": "history-detail",
+          "kind": "page",
+          "title": {
+            "en": "Enhancement detail",
+            "zh-CN": "增强详情"
+          },
+          "icon": "sparkles"
+        }
+      ],
+      "actions": [
+        {
+          "id": "open",
+          "title": {
+            "en": "Open BCE Prompt Enhance",
+            "zh-CN": "打开 BCE 提示词增强"
+          },
+          "description": {
+            "en": "Test the BCE MCP connection or view recent prompt enhancements.",
+            "zh-CN": "测试 BCE MCP 连接或查看最近的增强历史。"
+          },
+          "icon": "sparkles"
+        }
+      ]
+    }
+  }
+}

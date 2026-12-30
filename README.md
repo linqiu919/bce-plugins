@@ -12,7 +12,7 @@ English · [简体中文](README.zh.md)
 
 <sub>Friends · <a href="https://github.com/J3n5en/EnsoCode"><img src="docs/ensocode.png" alt="" width="18" height="18" valign="middle" /> EnsoCode</a></sub>
 
-[Platforms](#supported-platforms) · [Demo](#demo) · [Features](#features) · [How it works](#how-it-works) · [Installation](#installation) · [Magpie MCP Hub](#magpie-mcp-hub) · [EnsoCode](#ensocode) · [Paseo](#paseo) · [PI-Desktop](#pi-desktop) · [Usage](#usage) · [FAQ](#faq)
+[Platforms](#supported-platforms) · [Demo](#demo) · [Features](#features) · [How it works](#how-it-works) · [Installation](#installation) · [Magpie MCP Hub](#magpie-mcp-hub) · [EnsoCode](#ensocode) · [Paseo](#paseo) · [PI-Desktop](#pi-desktop) · [Kettu](#kettu) · [Usage](#usage) · [FAQ](#faq)
 
 </div>
 
@@ -28,9 +28,10 @@ English · [简体中文](README.zh.md)
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)** (web and Desktop): DSH 0.1.1-rc.2 ~ 0.3.0-rc.1. Install `dsh-bce` from npm. See [Installation](#installation).
 - **[EnsoCode](https://github.com/J3n5en/EnsoCode)**: Enso 0.2.13 or later. Install `dsh.bce` from the EnsoCode plugin market or this repo's `enso` directory. See [EnsoCode](#ensocode).
 - **[Paseo](https://paseo.sh)**: Paseo 0.17.4 or later. Search "BCE" in the Paseo plugin registry and install it. See [Paseo](#paseo).
-- **[PI-Desktop](https://github.com/vastsa/PI-Desktop)**: PI-Desktop 0.25.0-beta.2 or later. Import [`pi-desktop/`](pi-desktop/) or the `.piplug` package. See [PI-Desktop](#pi-desktop).
+- **[PI-Desktop](https://github.com/vastsa/PI-Desktop)**: PI-Desktop 0.25.0-beta.2 or later. Install `dsh.bce` from the [PI-Desktop Plugin Market](https://plugins.aiuo.net/plugins/dsh.bce) or import [`pi-desktop/`](pi-desktop/). See [PI-Desktop](#pi-desktop).
+- **[Kettu](https://github.com/KettuAI/Kettu)**: Kettu 0.1.109 or later (QuickJS sandbox plugin in [`kettu/`](kettu/)). Auto-detects BCE from Kettu's MCP library or Magpie (`~/.config/magpie/library.json`). See [Kettu](#kettu).
 
-All four use the same bce-tool MCP (`search_context` + `enhance_prompt`).
+All five use the same bce-tool MCP (`search_context` + `enhance_prompt`).
 
 ## Demo
 
@@ -178,6 +179,7 @@ If you manage MCP servers centrally through **Magpie MCP Hub** (including its on
 - **Paseo**: Magpie MCP Hub replaces the `bce` stdio entries in `~/.claude.json` and `~/.codex/config.toml` with the HTTP gateway entry. Paseo automatically falls back to reading the stdio `bce` entry from `~/.config/magpie/library.json` (or `$XDG_CONFIG_HOME/magpie/library.json`) and appends `--no-webbrowser-enhance-prompt` itself.
 - **EnsoCode**: Works with standalone MCP entries and MCP Hub full-exposure prefixed tools (`bce__search_context` / `bce__enhance_prompt`). When using Magpie MCP Hub, name the downstream server **`bce`** (other prefixes are ignored to match Enso's strict tool allowlist) and include `--no-webbrowser-enhance-prompt` in its args. On-demand proxy mode (`find_tools` / `call_tool`) is not enabled in EnsoCode 0.1.7 because Enso's tool gate only checks tool names and cannot scope proxy targets.
 - **PI-Desktop**: Works with standalone MCP entries in PI-Desktop (`.agents/servers/*.json`), Magpie MCP Hub HTTP gateways (both full-exposure prefixed and `find_tools` + `call_tool` on-demand modes), and stdio fallback from `~/.config/magpie/library.json` (plus Claude Code and Codex). If connecting through an HTTP gateway, make sure the gateway's `bce` args include `--no-webbrowser-enhance-prompt`.
+- **Kettu**: Default `Auto-detect` mode reads both Kettu's MCP library (`list_mcp_servers` / `read_mcp_server`) and Magpie (`~/.config/magpie/library.json`), launching stdio `bce` entries out of the box and appending `--no-webbrowser-enhance-prompt` automatically. Streamable HTTP gateways (including Magpie MCP Hub full-exposure and `find_tools` + `call_tool` on-demand modes) are supported via `Manual HTTP` mode (`network.custom` requires pasting the URL into plugin settings).
 
 ## EnsoCode
 
@@ -297,6 +299,20 @@ For stdio `bce-tool` entries, `--no-webbrowser-enhance-prompt` is appended autom
 In PI-Desktop, go to **Extensions → Plugins → Import** and select either the local `pi-desktop/` folder or a store-only `.piplug` package, then grant the `composer.transform` permission.
 
 Run **BCE: Check detected MCP server** from the command palette to verify which MCP source and redacted command/URL the plugin resolved. Click the **Enhance prompt with BCE** button next to the send button to index and replace the draft in one click, and use the undo button to revert.
+
+## Kettu
+
+A QuickJS-sandboxed [Kettu](https://github.com/KettuAI/Kettu) plugin lives in [`kettu/`](kettu/) (id `dsh-bce`, requires Kettu **0.1.109** or later). It integrates natively through Kettu's `slots` and `views` APIs:
+
+- **Composer enhance button (`composer.action`)**: Adds the sparkle "B" icon directly in Kettu's composer (desktop and web), runs `search_context` → `enhance_prompt`, and replaces the draft in place with native undo (`Cmd+Z` / `Ctrl+Z`) and stale-draft protection.
+- **Restore & live progress**: Adds **Restore original draft** in the composer `+` menu (`menu.item`) and a per-session staged progress bar below the composer (`statusbar.item`: connecting → indexing → rewriting → done).
+- **Auto-detect (Stdio first) + manual fallback**: Automatically scans Kettu's MCP library (`list_mcp_servers` / `read_mcp_server`) and Magpie (`~/.config/magpie/library.json`). Local stdio `bce` / Magpie entries work out of the box; if Kettu's sandbox masks a stdio secret or blocks an unentered local HTTP URL (`network.custom`), the plugin page and side panel show the detected command/URL for one-click copy into **Manual Stdio** or **Manual HTTP**.
+- **Status card & side panel**: Shows live auto-detect status right on the plugin settings page (`status` view) and provides connection testing, quick page enhancement, and recent enhancement history (up to 20 entries) in the session side panel (`bce` view).
+
+### Install in Kettu
+
+- **Kettu Marketplace**: Search **BCE** in Kettu Marketplace once published, or add from GitHub via **Marketplace → Publish / Add plugin** using `https://github.com/linqiu919/dsh-bce/tree/main/kettu`.
+- **Local folder**: Open **Marketplace → Installed → Plugins → Add plugin** and select the local `kettu/` directory.
 
 ## Usage
 
