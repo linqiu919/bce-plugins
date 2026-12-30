@@ -37,21 +37,24 @@ All five call the same `bce-tool` MCP (`search_context` + `enhance_prompt`). Eac
 
 ## Demo
 
-<div align="center">
-  <img src="docs/demo.gif" alt="DeepSeek Harness: click the enhance icon, wait for indexing, and the draft is replaced by the enhanced prompt" width="100%" />
-  <br />
-  <sub>DeepSeek Harness · 2× speed · <a href="docs/demo.mp4">Download MP4</a></sub>
-  <br />
-  <br />
-  <img src="docs/demo-enso.gif" alt="EnsoCode: the same enhance icon in the composer rewrites the draft with code context" width="100%" />
-  <br />
-  <sub>EnsoCode · 2× speed · <a href="docs/demo-enso.mp4">Download MP4</a></sub>
-  <br />
-  <br />
-  <img src="docs/demo-kettu.gif" alt="Kettu: click the BCE icon in the composer, watch staged progress, and replace the draft with codebase context" width="100%" />
-  <br />
-  <sub>Kettu · 2× speed · <a href="docs/demo-kettu.mp4">Download MP4</a></sub>
-</div>
+<table>
+  <tr>
+    <td width="33.3%" align="center" valign="middle">
+      <img src="docs/demo.gif" alt="DeepSeek Harness: click the enhance icon, wait for indexing, and the draft is replaced by the enhanced prompt" width="100%" />
+    </td>
+    <td width="33.3%" align="center" valign="middle">
+      <img src="docs/demo-enso.gif" alt="EnsoCode: the same enhance icon in the composer rewrites the draft with code context" width="100%" />
+    </td>
+    <td width="33.3%" align="center" valign="middle">
+      <img src="docs/demo-kettu.gif" alt="Kettu: click the BCE icon in the composer, watch staged progress, and replace the draft with codebase context" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>DeepSeek Harness</b> · 2× · <a href="docs/demo.mp4">MP4</a></sub></td>
+    <td align="center"><sub><b>EnsoCode</b> · 2× · <a href="docs/demo-enso.mp4">MP4</a></sub></td>
+    <td align="center"><sub><b>Kettu</b> · 2× · <a href="docs/demo-kettu.mp4">MP4</a></sub></td>
+  </tr>
+</table>
 
 ## How it works
 
