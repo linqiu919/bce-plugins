@@ -18,6 +18,8 @@ English · [简体中文](README.zh.md)
 
 ---
 
+BCE keeps the rules, memories and code context of a team in one place for every coding tool. These plugins bring it to the input box of the client.
+
 This repository (originally `dsh-bce`) collects native composer prompt-enhancement plugins for five AI coding clients. Every plugin adds an enhance action to the composer, incrementally indexes the active workspace through your existing [bce-tool](https://github.com/linqiu919/bce-tool-rs) MCP (`search_context`), and rewrites the draft with codebase context (`enhance_prompt`) — without auto-sending.
 
 > [!NOTE]
